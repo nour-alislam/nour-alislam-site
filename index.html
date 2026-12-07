@@ -7,9 +7,11 @@
 (function(){try{var t=localStorage.getItem('nour-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <title>حضانة نور الإسلام الخاصة · منطي – قليوب</title>
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="theme-color" content="#4150d9">
+<meta name="theme-color" content="#0f4a7c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="نور الإسلام">
@@ -1095,6 +1097,98 @@ header.site nav.main{display:none}
 
 .enstage .enpic{display:inline-flex;align-items:center;justify-content:center;width:124px;height:124px;margin:4px auto 6px;border-radius:24px;background:#FFF7E3;box-shadow:inset 0 0 0 3px #FFE3A3}
 .enstage .enpic svg{width:98px;height:98px}
+
+/* ================= v34 brand skin (هوية اللوجو الجديد) ================= */
+:root{
+  --brand-deep:#0f4a7c; --brand-mid:#1f74c4; --brand-sky:#bfe4fb; --brand-sky-2:#e8f5ff;
+  --brand-red:#d8202a; --brand-gold:#ffc629; --brand-gold-2:#f2a71b;
+  --navy:#0f3f6b; --ink:#22415f; --ink-2:#22415f; --muted:#5a7a95;
+  --royal:#1f74c4; --royal-2:#0f4a7c;
+  --yellow:#ffc629; --yellow-2:#f2a71b;
+  --line:#dcebf8;
+  --shadow:0 18px 44px -28px rgba(15,74,124,.45);
+}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(760px 380px at 84% -10%, #ffffff 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#e9f5ff 0%,#d9effe 30%,#edf8ff 64%,#f8fcff 100%);
+  background-attachment:fixed;
+}
+/* header */
+header.site .bar{background:rgba(255,255,255,.95);border:1px solid rgba(210,234,250,.95);box-shadow:0 16px 36px -26px rgba(15,74,124,.6)}
+header.site .brand{color:#0f3f6b}
+header.site .brand .logo-mark{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 8px 18px -12px rgba(15,74,124,.8);overflow:hidden}
+header.site .brand .logo-mark img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+header.site .brand-name{color:#0f3f6b;font-weight:900;letter-spacing:0}
+.star-pill{background:#fff8e3;border:1px solid #ffe2a8;color:#a9730a}
+/* hero */
+.greet{background:linear-gradient(150deg,#dcf1fe 0%,#c4e8fd 52%,#e4f5ff 100%);border:1px solid #fff;
+  border-radius:30px;padding:20px;box-shadow:0 24px 52px -36px rgba(15,74,124,.7)}
+.greet h1{color:#0f3f6b;font-size:clamp(26px,7.4vw,34px);font-weight:900;line-height:1.18;letter-spacing:0}
+.greet p{color:#2b5c88;font-size:14.5px;font-weight:600}
+.greet-kicker{background:#fff;border:1px solid #fff;color:#c81f28;font-weight:800;letter-spacing:0;
+  box-shadow:0 10px 20px -16px rgba(15,74,124,.8)}
+.greet-art{width:96px;height:96px;border-radius:50%;border:3px solid #fff;object-fit:cover;
+  box-shadow:0 16px 32px -20px rgba(15,74,124,.85)}
+/* goal + visit */
+.goalcard{border:1px solid #e2effb;box-shadow:0 18px 38px -28px rgba(15,74,124,.5)}
+.goal-head{color:#0f3f6b}
+.goal-head b{letter-spacing:0}
+.goal-note{color:#7a90a6}
+.visit-strip{background:linear-gradient(120deg,#ffffff,#eef8ff);border:1px solid #d8ecfb;box-shadow:0 18px 38px -30px rgba(15,74,124,.55)}
+.visit-strip span{color:#0f3f6b}
+.visit-strip a{background:linear-gradient(120deg,#ffd766,#f7a916);color:#412500;box-shadow:0 12px 24px -16px rgba(242,167,27,.95)}
+/* section heads */
+.sec-head h2{color:#0f3f6b;font-weight:900;letter-spacing:0}
+.sec-head p{color:#5a7a95}
+.sec-head .brandline{color:#c81f28;font-weight:800;letter-spacing:0}
+/* activity tiles */
+.cards.big .card{background:#fff;border:1px solid #e4f0fb;box-shadow:0 18px 38px -30px rgba(15,74,124,.6);border-radius:26px}
+.cards.big .card.rose{background:#fff7f8;border-color:#ffe1e7}
+.cards.big .card.cream{background:#fffaf0;border-color:#ffedcc}
+.cards.big .card.sky{background:#f4faff;border-color:#dceffd}
+.cards.big .card.mint{background:#f4fbf6;border-color:#dcf1e4}
+.cards.big .card h3{color:#0f3f6b;letter-spacing:0}
+.cards.big .card p{color:#5a6f85}
+.cards.big .card .live-badge{letter-spacing:0}
+.pcard{color:#a9730a;letter-spacing:0}
+/* buttons */
+.btn-primary{background:linear-gradient(120deg,#ffd766,#f7a916);color:#412500;border-radius:999px;
+  box-shadow:0 14px 28px -18px rgba(242,167,27,.95)}
+.btn-outline{border:2px solid #d9eaf9;color:#1f74c4;background:#fff}
+/* bottom tabs */
+.tabbar{background:rgba(255,255,255,.97);border-top:1px solid #e3effb;box-shadow:0 -14px 32px -28px rgba(15,74,124,.7)}
+.tabbar a,.tabbar button{color:#6d859c}
+.tabbar a.on,.tabbar button.on{color:#1f74c4;background:#eaf5ff}
+/* dark mode keeps its own surfaces */
+html[data-theme="dark"] .greet{background:linear-gradient(150deg,#101d31,#132841);border-color:#22304a}
+html[data-theme="dark"] .greet h1{color:#e9eeff}
+html[data-theme="dark"] .greet p{color:#b8c4db}
+html[data-theme="dark"] .greet-kicker{background:#1b2942;border-color:#25324b;color:#ff9aa2}
+html[data-theme="dark"] header.site .bar{background:rgba(19,29,49,.95);border-color:#25324b}
+html[data-theme="dark"] header.site .brand-name{color:#e9eeff}
+html[data-theme="dark"] .cards.big .card{background:#131d31;border-color:#25324b}
+html[data-theme="dark"] .cards.big .card h3{color:#e9eeff}
+html[data-theme="dark"] .sec-head h2{color:#e9eeff}
+html[data-theme="dark"] .sec-head p{color:#93a3c2}
+html[data-theme="dark"] .goalcard{border-color:#25324b}
+html[data-theme="dark"] .tabbar{background:rgba(19,29,49,.97);border-top-color:#25324b}
+html[data-theme="dark"] .tabbar a.on,html[data-theme="dark"] .tabbar button.on{background:#1b2942;color:#93a6ff}
+html[data-theme="dark"] .visit-strip{background:linear-gradient(120deg,#131d31,#16233a);border-color:#25324b}
+html[data-theme="dark"] .visit-strip span{color:#e9eeff}
+
+/* cool activity overlays so screens read as one brand */
+.actov{background:linear-gradient(180deg,#e7f4ff 0%,#f4fbff 58%,#ecf8ff 100%)}
+.lstage{background:linear-gradient(160deg,#ffffff,#f1faff);border-color:#fff;box-shadow:0 20px 44px -34px rgba(15,74,124,.7)}
+.actov-body .lstage{background:linear-gradient(160deg,#ffffff,#f1faff);border-color:#fff}
+.actov-body .lstage .big-l{color:#1f74c4}
+.actov-body .lstage .word{color:#0f3f6b}
+.actov-body .lstage .word em{color:#e07b00}
+html[data-theme="dark"] .actov-body .lstage{background:linear-gradient(160deg,#122036,#101c2e);border-color:#22304a}
+.actov-foot{background:#fbfdff;border-top-color:#e6f1fb;color:#7a90a6}
+.actov-top{background:rgba(255,255,255,.95);border-bottom:1px solid #e6f1fb}
+html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31 60%,#0b1727)}
 </style>
 </head>
 <body>
@@ -1124,7 +1218,7 @@ header.site nav.main{display:none}
   <div class="wrap bar">
     <span class="star-pill" aria-label="نجوم طفلتك">★ <b id="starPill">٠</b></span>
     <a class="brand" href="#top">
-      <span class="logo-mark"><img src="img/logo.svg" alt="لوجو حضانة نور الإسلام الخاصة"></span>
+      <span class="logo-mark"><img src="img/logo-mark.png" alt="لوجو حضانة نور الإسلام الخاصة"></span>
       <span><span class="brand-name">حضانة نور الإسلام الخاصة</span></span>
     </a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي">
@@ -1142,7 +1236,7 @@ header.site nav.main{display:none}
         <h1>أهلاً يا بطل! 👋</h1>
         <p>اختار نشاط وابدأ اللعب والتعلّم</p>
       </div>
-      <img class="greet-art" src="img/art-2.jpg" alt="شخصية كرتونية من الحضانة">
+      <img class="greet-art" src="img/logo-mark.png" alt="لوجو حضانة نور الإسلام الخاصة">
     </section>
 
     <section class="goalcard">

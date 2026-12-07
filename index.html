@@ -944,6 +944,17 @@ header.site nav.main{display:none}
 .choices .act-btn.no,.opts .act-btn.no{background:#eef1f6;box-shadow:0 6px 0 #dde3ec;color:#8b93a3;opacity:.75;animation:none}
 .act-btn.ok{outline:4px solid #7bd88f;outline-offset:2px}
 
+
+/* v2.1 spacing fixes */
+.greet{align-items:flex-start;gap:14px}
+.greet>div{flex:1;min-width:0}
+.greet h1{font-size:clamp(22px,6.4vw,28px)}
+.greet-kicker{font-size:11px;padding:4px 9px}
+.greet-art{width:84px;height:84px;border-radius:22px}
+.cards.big .card .cardart img{height:84px}
+.cards.big .card h3{margin-top:1px}
+#learn .sec-head{text-align:start;margin-inline:0;padding-inline:4px}
+
 /* confetti */
 .confetti{position:absolute;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:45;animation:confFall .95s ease-out forwards}
 @keyframes confFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
@@ -992,7 +1003,7 @@ header.site nav.main{display:none}
   <div class="wrap apphome">
     <section class="greet">
       <div>
-        <span class="greet-kicker">حضانة نور الإسلام · منطي – قليوب</span>
+        <span class="greet-kicker">حضانة نور الإسلام · منطي</span>
         <h1>أهلا يا بطل! 👋</h1>
         <p>اختار نشاط وابدأ اللعب والتعلّم</p>
       </div>

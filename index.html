@@ -807,6 +807,11 @@ html[data-theme="dark"] .wslot.filled{background:#0f2a1c;border-color:#16A34A}
 .cdot.big{width:52px;height:52px}
 html[data-theme="dark"] .ccard{background:#122036;border-color:#22304a}
 html[data-theme="dark"] .ccard small{color:#e8f0ff}
+
+.phrow{direction:ltr;justify-content:center}
+.ph-tile{font-family:'Cairo',sans-serif;font-size:34px;min-width:70px;min-height:70px;direction:ltr}
+.ph-tile.used2{border-color:#16A34A;background:#F0FDF4;color:#166534}
+.act-pill.ready{background:#FFC53D;color:#3a2500;border-color:#FFB300}
 </style>
 </head>
 <body>
@@ -963,6 +968,13 @@ html[data-theme="dark"] .ccard small{color:#e8f0ff}
           <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy" style="object-position:50% 74%"><div class="glyph"><svg class="ill"><use href="#il-bird"/></svg></div></div>
           <h3>الإنجليزي</h3>
           <p>حروف A لـ Z بالصوت والنطق، كلمة وصورة لكل حرف، واسمع واختار — تمهيد لغة إنجليزية مبسّط.</p>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
+        </div>
+        <div class="card sky" data-act="phonics" data-title="صوت الحرف والدمج">
+          <span class="live-badge"><i></i>تفاعلي</span>
+          <div class="cardart"><img src="img/art-6.jpg" alt="" loading="lazy" style="object-position:50% 55%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
+          <h3>صوت الحرف والدمج (Phonics)</h3>
+          <p>cat / dog / sun — صوت كل حرف لوحده، وبعدين دمج الأصوات في الكلمة، ببطء ووضوح.</p>
           <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
         </div>
         <div class="card mint" data-act="animals" data-title="الحيوانات وأماكنها">
@@ -2452,6 +2464,63 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       }
       ask();
     });
+  };
+
+  /* ---------- phonics ---------- */
+  ACTS.phonics=function(){
+    hintEl.textContent='صوت الحرف + الدمج: اسمع كل صوت، وبعدين ادمجهم كلمة';
+    var lead=el('p','act-lead','دوس على كل حرف تسمع صوته (مش اسمه)، وبعدين «ادمجهم» تسمع الكلمة.');
+    body.appendChild(lead);
+    var WORDS=[
+      {w:'cat', img:'1f431', l:['c','a','t']},
+      {w:'dog', img:'1f436', l:['d','o','g']},
+      {w:'sun', img:'2600', l:['s','u','n']},
+      {w:'bed', img:'1f6cf', l:['b','e','d']},
+      {w:'pig', img:'1f437', l:['p','i','g']},
+      {w:'map', img:'1f5fa', l:['m','a','p']}
+    ];
+    var round=0, right=0, cur=null, heard=[], done=false;
+    var stage=el('div','astage2'); body.appendChild(stage);
+    function ask(){
+      if(right>=3){
+        clear(stage);
+        stage.appendChild(el('p','q','★ ★ ★ دمجت ٣ كلمات بنفسك. Great job!'));
+        var again=el('button','act-pill','العبه تاني'); again.type='button';
+        again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
+        stage.appendChild(again); return;
+      }
+      round++; heard=[]; done=false; clear(stage);
+      lead.textContent='كلمة '+ar(round)+' من ٣ — نجومك: '+ar(right);
+      cur=WORDS[(round-1)%WORDS.length];
+      stage.appendChild(el('div','wimg','<img src="img/animals/'+cur.img+'.svg" alt="">'));
+      var slots=el('div','wtiles phrow');
+      var blend;
+      cur.l.forEach(function(ch){
+        var b=el('button','wtile ph-tile',ch); b.type='button'; b.dataset.ch=ch;
+        b.addEventListener('click',function(){
+          if(done) return;
+          voice('ph-'+ch,0.95);
+          if(heard.indexOf(ch)<0){ heard.push(ch); b.classList.add('used2'); }
+          if(heard.length===cur.l.length && blend) blend.classList.add('ready');
+        });
+        slots.appendChild(b);
+      });
+      stage.appendChild(slots);
+      blend=el('button','act-pill','ادمجهم ← '+cur.w); blend.type='button';
+      blend.addEventListener('click',function(){
+        if(done) return;
+        if(heard.length<cur.l.length){ voice('ph-q'); return; }
+        done=true; voice('pb-'+cur.w);
+        setTimeout(function(){
+          stage.appendChild(el('div','aqname',cur.w));
+          voice('ph-ok'); tone('ok'); right++; addStar(1); celebrate(stage);
+          setTimeout(ask,2800);
+        },2600);
+      });
+      stage.appendChild(blend);
+      setTimeout(function(){ voice('ph-q'); },250);
+    }
+    ask();
   };
 
   /* ---------- wiring ---------- */

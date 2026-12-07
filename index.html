@@ -1051,6 +1051,16 @@ header.site nav.main{display:none}
 .greet-art{width:84px;height:84px;border-radius:22px}
 #learn .sec-head{text-align:start;margin-inline:0;padding-inline:4px}
 
+
+/* v3.1 mobile fixes */
+@media(max-width:520px){
+  .lgrid{grid-template-columns:repeat(5,1fr);gap:7px}
+  .lgrid button{font-size:20px;min-height:46px;border-radius:14px}
+  .greet h1{font-size:clamp(20px,5.6vw,25px)}
+  .greet-art{width:74px;height:74px}
+}
+.actov-body{overflow-x:hidden}
+
 /* confetti */
 .confetti{position:absolute;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:45;animation:confFall .95s ease-out forwards}
 @keyframes confFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}

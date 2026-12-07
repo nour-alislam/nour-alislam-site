@@ -1215,25 +1215,28 @@ html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31
 .wlc{position:fixed;inset:0;z-index:9000;display:none;place-items:center;padding:16px;
   background:rgba(9,32,54,.55)}
 .wlc.on{display:grid}
-.wlc-card{width:100%;max-width:400px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;
+.wlc-card{width:100%;max-width:400px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(160deg,#ffffff,#eaf6ff 72%);
   border:1px solid #d6ecfb;border-radius:28px;padding:18px 18px 14px;box-shadow:0 30px 70px -30px rgba(9,32,54,.75);
   font-family:'Cairo','Tajawal',sans-serif;text-align:center}
 .wlc-body{overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
 .wlc-body::-webkit-scrollbar{width:0;height:0}
+.wlc-body::after{content:'';display:block;position:sticky;bottom:0;height:26px;margin-top:-26px;pointer-events:none;background:linear-gradient(to top,#fff 12%,rgba(255,255,255,0));opacity:1;transition:opacity .18s ease}
+.wlc-body.atend::after{opacity:0}
 .wlc-logo{width:62px;height:62px;border-radius:50%;border:3px solid #fff;margin:0 auto 8px;
   box-shadow:0 14px 28px -18px rgba(15,74,124,.9);object-fit:cover}
 .wlc-card h2{color:#0f3f6b;font-size:20px;font-weight:900;line-height:1.35;margin:0 0 2px;letter-spacing:0}
-.wlc-card .wlc-sub{color:#5a7a95;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.wlc-card .wlc-sub{color:#5a7a95;font-size:12.5px;font-weight:600;margin-bottom:9px}
 .wlc-q{display:block;text-align:right;color:#0f3f6b;font-size:15px;font-weight:900;margin:12px 0 7px;letter-spacing:0}
 .wlc-input{width:100%;border:2px solid #d6ecfb;background:#fff;border-radius:16px;padding:11px 14px;
   font-family:'Cairo','Tajawal';font-size:19px;font-weight:800;color:#172554;text-align:right;outline:none;line-height:1.6}
 .wlc-input:focus{border-color:#7cc0ef;box-shadow:0 0 0 4px #e5f4ff}
 .wlc-input::placeholder{font-size:13.5px;font-weight:600;color:#9fb3c6}
-.wlc-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.wlc-chip{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:2px solid #dbeaf7;background:#fff;
-  border-radius:14px;font-family:'Cairo','Tajawal';font-size:14.5px;font-weight:800;color:#17527d;cursor:pointer;padding:6px 8px;line-height:1.4}
-.wlc-pic{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#eef6fd}
+.wlc-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wlc-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:73px;border:2px solid #dbeaf7;background:#fff;
+  border-radius:16px;font-family:'Cairo','Tajawal';font-size:12.5px;font-weight:800;color:#17527d;cursor:pointer;padding:7px 4px 6px;line-height:1.25}
+.wlc-pic{width:43px;height:43px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#9db9c9;box-shadow:0 0 0 2px #fff,0 8px 16px -9px rgba(15,74,124,.6)}
+.wlc-chip span{white-space:nowrap;text-align:center}
 .wlc-chip.wlc-extra{display:none}
 .wlc-chips.more .wlc-chip.wlc-extra{display:flex}
 .wlc-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;min-height:42px;
@@ -1282,18 +1285,18 @@ html[data-theme="dark"] .kid-edit{color:#8fc4ee}
     <input class="wlc-input" id="wlcName" type="text" inputmode="text" autocomplete="off" maxlength="18" placeholder="الاسم الأول أو الدلع">
     <span class="wlc-q">عايز تبقى إيه لما تكبر؟</span>
     <div class="wlc-chips" id="wlcChips">
-      <button class="wlc-chip" type="button" data-dream="طيار"><img class="wlc-pic" src="img/jobs/pilot.png" alt="" width="26" height="26" onerror="this.remove()"><span>طيار</span></button>
-      <button class="wlc-chip" type="button" data-dream="ضابط"><img class="wlc-pic" src="img/jobs/police.png" alt="" width="26" height="26" onerror="this.remove()"><span>ضابط</span></button>
-      <button class="wlc-chip" type="button" data-dream="دكتور"><img class="wlc-pic" src="img/jobs/doctor.png" alt="" width="26" height="26" onerror="this.remove()"><span>دكتور</span></button>
-      <button class="wlc-chip" type="button" data-dream="مهندس"><img class="wlc-pic" src="img/jobs/engineer.png" alt="" width="26" height="26" onerror="this.remove()"><span>مهندس</span></button>
-      <button class="wlc-chip" type="button" data-dream="مدرس"><img class="wlc-pic" src="img/jobs/teacher.png" alt="" width="26" height="26" onerror="this.remove()"><span>مدرس</span></button>
-      <button class="wlc-chip" type="button" data-dream="رائد فضاء"><img class="wlc-pic" src="img/jobs/astronaut.png" alt="" width="26" height="26" onerror="this.remove()"><span>رائد فضاء</span></button>
-      <button class="wlc-chip" type="button" data-dream="لاعب كورة"><img class="wlc-pic" src="img/jobs/footballer.png" alt="" width="26" height="26" onerror="this.remove()"><span>لاعب كورة</span></button>
-      <button class="wlc-chip" type="button" data-dream="طبيب بيطري"><img class="wlc-pic" src="img/jobs/vet.png" alt="" width="26" height="26" onerror="this.remove()"><span>طبيب بيطري</span></button>
-      <button class="wlc-chip wlc-extra" type="button" data-dream="إطفائي"><img class="wlc-pic" src="img/jobs/firefighter.png" alt="" width="26" height="26" onerror="this.remove()"><span>إطفائي</span></button>
-      <button class="wlc-chip wlc-extra" type="button" data-dream="شيف"><img class="wlc-pic" src="img/jobs/chef.png" alt="" width="26" height="26" onerror="this.remove()"><span>شيف</span></button>
-      <button class="wlc-chip wlc-extra" type="button" data-dream="مبرمج"><img class="wlc-pic" src="img/jobs/programmer.png" alt="" width="26" height="26" onerror="this.remove()"><span>مبرمج</span></button>
-      <button class="wlc-chip wlc-extra" type="button" data-dream="قبطان"><img class="wlc-pic" src="img/jobs/captain.png" alt="" width="26" height="26" onerror="this.remove()"><span>قبطان</span></button>
+      <button class="wlc-chip" type="button" data-dream="طيار"><img class="wlc-pic" src="img/jobs/pilot.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>طيار</span></button>
+      <button class="wlc-chip" type="button" data-dream="ضابط"><img class="wlc-pic" src="img/jobs/police.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>ضابط</span></button>
+      <button class="wlc-chip" type="button" data-dream="دكتور"><img class="wlc-pic" src="img/jobs/doctor.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>دكتور</span></button>
+      <button class="wlc-chip" type="button" data-dream="مهندس"><img class="wlc-pic" src="img/jobs/engineer.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>مهندس</span></button>
+      <button class="wlc-chip" type="button" data-dream="مدرس"><img class="wlc-pic" src="img/jobs/teacher.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>مدرس</span></button>
+      <button class="wlc-chip" type="button" data-dream="رائد فضاء"><img class="wlc-pic" src="img/jobs/astronaut.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>رائد فضاء</span></button>
+      <button class="wlc-chip" type="button" data-dream="لاعب كورة"><img class="wlc-pic" src="img/jobs/footballer.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>لاعب كورة</span></button>
+      <button class="wlc-chip" type="button" data-dream="طبيب بيطري"><img class="wlc-pic" src="img/jobs/vet.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>طبيب بيطري</span></button>
+      <button class="wlc-chip wlc-extra" type="button" data-dream="إطفائي"><img class="wlc-pic" src="img/jobs/firefighter.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>إطفائي</span></button>
+      <button class="wlc-chip wlc-extra" type="button" data-dream="شيف"><img class="wlc-pic" src="img/jobs/chef.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>شيف</span></button>
+      <button class="wlc-chip wlc-extra" type="button" data-dream="مبرمج"><img class="wlc-pic" src="img/jobs/programmer.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>مبرمج</span></button>
+      <button class="wlc-chip wlc-extra" type="button" data-dream="قبطان"><img class="wlc-pic" src="img/jobs/captain.jpg" alt="" width="44" height="44" onerror="this.remove()"><span>قبطان</span></button>
     </div>
     <button class="wlc-more" id="wlcMore" type="button">شوف كل الوظايف <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <label class="wlc-q" for="wlcOther">أو اكتب حاجة تانية</label>
@@ -4070,6 +4073,8 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     if(d && !isChip(d)){ otherIn.value=d; }
     refreshClear();
     wlc.classList.add('on');
+    if(bodyEl){ bodyEl.scrollTop=0; }
+    setTimeout(function(){ syncFade(); },30);
     setTimeout(function(){ try{ nameIn.focus({preventScroll:true}); }catch(e){} },160);
   }
   function close(){ wlc.classList.remove('on'); }
@@ -4097,9 +4102,12 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
   otherIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); save(); } });
   goBtn.addEventListener('click',save);
   skipBtn.addEventListener('click',function(){ set(SK,'1'); close(); });
+  var bodyEl=document.querySelector('.wlc-body');
+  function syncFade(){ if(!bodyEl) return; var atEnd = bodyEl.scrollTop + bodyEl.clientHeight >= bodyEl.scrollHeight - 4; bodyEl.classList.toggle('atend', atEnd); }
+  if(bodyEl){ bodyEl.addEventListener('scroll', syncFade, {passive:true}); window.addEventListener('resize', syncFade); }
   var moreBtn=document.getElementById('wlcMore');
   var chipsWrap=document.getElementById('wlcChips');
-  if(moreBtn&&chipsWrap){ moreBtn.addEventListener('click',function(){ chipsWrap.classList.add('more'); moreBtn.hidden=true; }); }
+  if(moreBtn&&chipsWrap){ moreBtn.addEventListener('click',function(){ chipsWrap.classList.add('more'); moreBtn.hidden=true; setTimeout(syncFade,30); }); }
   var clearBtn=document.getElementById('wlcClear');
   var armed=false, armTimer=null;
   function refreshClear(){ if(clearBtn) clearBtn.hidden = !(get(NK)||get(DK)); }

@@ -1061,6 +1061,20 @@ header.site nav.main{display:none}
 }
 .actov-body{overflow-x:hidden}
 
+/* quran screen */
+.qpick{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.qpick .act-pill{font-size:13px;padding:8px 12px;background:#fff;border:2px solid #eaf3ff}
+.qpick .act-pill.on{background:linear-gradient(140deg,#ffd766,#ffb02e);border-color:#ffbe3d;color:#3a1d00}
+.qv{background:#fff;border:2px solid #eaf3ff;border-radius:22px;padding:18px 16px;text-align:center;
+  font-family:'Tajawal';font-size:24px;font-weight:700;color:#1f2a5e;line-height:1.9;min-height:110px;display:grid;place-items:center}
+.qmeta{text-align:center;font-size:12.5px;color:#7b8aa0;margin-top:8px}
+.qwho{display:flex;align-items:center;gap:10px;background:#f6faff;border:2px solid #eaf3ff;border-radius:18px;padding:8px 12px;margin-bottom:10px}
+.qwho.turn{background:#fff6dd;border-color:#ffe3a3}
+.qwho .av{width:30px;height:30px;border-radius:50%;background:#4150d9;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.qwho .lbl{font-size:12.5px;font-weight:700;color:#1f2a5e}
+.qnote{font-size:11.5px;color:#8a94a6;text-align:center;margin-top:10px}
+.actov-slow.on{background:#ffe9bf;border-color:#ffc861}
+
 /* confetti */
 .confetti{position:absolute;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:45;animation:confFall .95s ease-out forwards}
 @keyframes confFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
@@ -1735,11 +1749,12 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     }catch(e){}
   }
+  var SLOW=1;
   var vEl=null;
   function voice(name,rate){
     try{
       if(!vEl) vEl=new Audio();
-      vEl.pause(); vEl.src='voice/'+name+'.mp3'; vEl.playbackRate=rate||1;
+      vEl.pause(); vEl.src='voice/'+name+'.mp3'; vEl.playbackRate=(rate||1)*SLOW;
       try{ vEl.currentTime=0; }catch(e){}
       var pr=vEl.play(); if(pr&&pr.catch) pr.catch(function(){});
     }catch(e){}
@@ -1751,6 +1766,15 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       setTimeout(function(){ w.classList.add('on'); },20);
       setTimeout(function(){ w.classList.remove('on'); setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); },260); },1250);
     }catch(e){}
+  }
+  var slowBtn=document.getElementById('slowBtn');
+  if(slowBtn){
+    slowBtn.addEventListener('click',function(){
+      SLOW = (SLOW===1) ? 0.65 : 1;
+      slowBtn.classList.toggle('on', SLOW!==1);
+      slowBtn.textContent = SLOW===1 ? 'أبطأ' : 'سرعة عادية';
+      try{ if(vEl) vEl.playbackRate = SLOW; }catch(e){}
+    });
   }
   function addStar(n){
     stars+= (n||1); starEl.textContent='★ '+ar(stars);
@@ -1775,6 +1799,303 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     ['د','دال','دجاجة'],['ذ','ذال','ذئب'],['ر','راء','رمان'],['ز','زاي','زرافة'],['س','سين','سمكة'],['ش','شين','شمس'],['ص','صاد','صقر'],
     ['ض','ضاد','ضفدع'],['ط','طاء','طاووس'],['ظ','ظاء','ظرف'],['ع','عين','عنب'],['غ','غين','غزال'],['ف','فاء','فيل'],['ق','قاف','قمر'],
     ['ك','كاف','كتاب'],['ل','لام','ليمون'],['م','ميم','موز'],['ن','نون','نحلة'],['ه','هاء','هدهد'],['و','واو','وردة'],['ي','ياء','يد']];
+
+  var ACTS={};
+
+  ACTS.letters=function(){
+    hintEl.textContent='دوس على أي حرف، هيظهر ويتنطق مع كلمة تبدأ بيه';
+    body.appendChild(el('p','act-lead','اختار حرف من الـ ٢٨ حرف — كل حرف معاه كلمة وصورة.'));
+    var stage=el('div','lstage');
+    stage.innerHTML='<span class="big-l">👇</span><span class="word">دوس على أي حرف</span><span class="hintw">هتسمع الحرف والكلمة اللي بتبدأ بيه</span>';
+    var grid=el('div','lgrid');
+    LETTERS.forEach(function(L,li){
+      var b=el('button','act-btn',L[0]); b.type='button'; b.setAttribute('aria-label','حرف '+L[1]);
+      b.addEventListener('click',function(){
+        grid.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        stage.innerHTML='<span class="big-l">'+L[0]+'</span><span class="word"><em>'+L[2].charAt(0)+'</em>'+L[2].slice(1)+'</span><span class="hintw">'+L[1]+' · '+L[2]+'</span>';
+        tone('ok'); voice('l'+(li+1)); sparkle(stage); celebrate(stage); addStar(1);
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid); body.appendChild(stage);
+  };
+
+  /* ---------- numbers ---------- */
+  ACTS.numbers=function(){
+    hintEl.textContent='دوس على كل شكل تحسبه، وبعدها اختار الرقم الصح';
+    var box=el('div','nstage'), items=el('div','numitems'), bar=el('div','countbar',''), choices=el('div','choices'), score=el('p','act-lead','');
+    var n=0, counted=0, round=0, right=0, locked=false;
+    body.appendChild(score); body.appendChild(box);
+    box.appendChild(items); box.appendChild(bar); box.appendChild(choices);
+
+    function newRound(){
+      locked=false; counted=0; round++;
+      var mx=(window.NOUR&&window.NOUR.level==='3-4')?5:9;
+      n=1+Math.floor(Math.random()*mx);
+      clear(items); clear(choices);
+      bar.textContent='';
+      score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
+      var icon = round%2 ? '#p-apple' : '#p-star';
+      for(var i=0;i<n;i++){
+        var b=el('button','numi','<svg><use href="'+icon+'"/></svg>'); b.type='button';
+        b.addEventListener('click',function(){
+          if(this.classList.contains('counted')) return;
+          this.classList.add('counted'); counted++;
+          bar.textContent=ar(counted);
+          tone('beep'); voice('n'+Math.min(counted,10));
+          if(counted===n) bar.textContent=ar(counted)+' — كده عدّيتهم كلهم، اختار الرقم';
+        });
+        items.appendChild(b);
+      }
+      var opts=[n];
+      var optN=(window.NOUR&&window.NOUR.level==='3-4')?3:4;
+      while(opts.length<optN){ var c=Math.max(1,Math.min(mx,n+Math.floor(Math.random()*7)-3)); if(opts.indexOf(c)<0) opts.push(c); }
+      opts.sort(function(){return Math.random()-.5;});
+      opts.forEach(function(v){
+        var b=el('button','act-btn',ar(v)); b.type='button';
+        b.addEventListener('click',function(){
+          if(locked) return;
+          if(v===n){
+            locked=true; b.classList.add('ok'); right++; addStar(1);
+            tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+            score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
+            setTimeout(function(){
+              if(right>=5){ finish(); } else { newRound(); }
+            },850);
+          } else {
+            b.classList.add('no'); tone('bad'); voice('try');
+            setTimeout(function(){b.classList.remove('no');},500);
+          }
+        });
+        choices.appendChild(b);
+      });
+    }
+    function finish(){
+      clear(items); clear(choices);
+      bar.textContent='★ ★ ★';
+      score.textContent='خلصت الـ ٥ أسئلة كلهم صح. عايز تلعب تاني؟';
+      var again=el('button','act-pill','العبه تاني'); again.type='button';
+      again.addEventListener('click',function(){ round=0; right=0; clear(again); newRound(); });
+      body.appendChild(again);
+    }
+    newRound();
+  };
+
+  /* ---------- speech / listening ---------- */
+  var WORDS=[['تفاحة','#p-apple'],['شمس','#p-sun'],['سمكة','#p-fish'],['كرة','#p-ball'],['وردة','#p-flower'],['قمر','#p-moon'],['نجمة','#p-star'],['كتاب','#p-book']];
+  ACTS.speech=function(){
+    hintEl.textContent='اسمع الكلمة (أو اقراها) ودوس على الصورة الصح';
+    var prompt=el('div','wordprompt',''), pics=el('div','picbox'), listen=el('button','act-pill','اسمع الكلمة');
+    listen.type='button';
+    var lead=el('p','act-lead','اسمّع طفلك الكلمة، وهو يدوس على الصورة اللي تناسبها.');
+    body.appendChild(lead); body.appendChild(prompt); body.appendChild(listen); body.appendChild(pics);
+    var target=null;
+    function newRound(){
+      clear(pics);
+      var pool=WORDS.slice().sort(function(){return Math.random()-.5;}).slice(0,3);
+      target=pool[Math.floor(Math.random()*3)];
+      prompt.textContent=target[0];
+      pool.forEach(function(w){
+        var b=el('button','pic','<svg><use href="'+w[1]+'"/></svg><span>'+w[0]+'</span>'); b.type='button';
+        b.addEventListener('click',function(){
+          if(w[0]===target[0]){
+            b.classList.add('ok'); tone('ok'); voice('ok'); sparkle(b); celebrate(b); addStar(1);
+            setTimeout(newRound,900);
+          } else {
+            b.classList.add('no'); tone('bad'); voice('try');
+            setTimeout(function(){b.classList.remove('no');},500);
+          }
+        });
+        pics.appendChild(b);
+      });
+    }
+    listen.addEventListener('click',function(){ if(target) say(target[0]); });
+    newRound();
+  };
+
+  /* ---------- quran: listen first, then repeat ---------- */
+  var SURAHS=[
+    {id:'001',name:'الفاتحة',ayahs:[
+      "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+      "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+    ]},
+    {id:'114',name:'الناس',ayahs:[
+      "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+      "مَلِكِ ٱلنَّاسِ",
+      "إِلَٰهِ ٱلنَّاسِ",
+      "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+      "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+      "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+    ]},
+    {id:'113',name:'الفلق',ayahs:[
+      "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+      "مِن شَرِّ مَا خَلَقَ",
+      "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+      "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
+      "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    ]},
+    {id:'112',name:'الإخلاص',ayahs:[
+      "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "ٱللَّهُ ٱلصَّمَدُ",
+      "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+      "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+    ]},
+    {id:'108',name:'الكوثر',ayahs:[
+      "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+      "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+      "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+    ]},
+    {id:'110',name:'النصر',ayahs:[
+      "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+      "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا",
+      "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+    ]},
+    {id:'109',name:'الكافرون',ayahs:[
+      "قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ",
+      "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+      "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+      "وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ",
+      "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+      "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+    ]},
+    {id:'111',name:'المسد',ayahs:[
+      "تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ",
+      "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+      "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ",
+      "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ",
+      "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ",
+    ]},
+    {id:'106',name:'قريش',ayahs:[
+      "لِإِيلَٰفِ قُرَيْشٍ",
+      "إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ",
+      "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ",
+      "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+    ]},
+    {id:'107',name:'الماعون',ayahs:[
+      "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+      "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+      "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+      "فَوَيْلٌۭ لِّلْمُصَلِّينَ",
+      "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+      "ٱلَّذِينَ هُمْ يُرَآءُونَ",
+      "وَيَمْنَعُونَ ٱلْمَاعُونَ",
+    ]},
+    {id:'105',name:'الفيل',ayahs:[
+      "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ",
+      "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ",
+      "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+      "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+      "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ",
+    ]},
+    {id:'094',name:'الشرح',ayahs:[
+      "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+      "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+      "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ",
+      "وَرَفَعْنَا لَكَ ذِكْرَكَ",
+      "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا",
+      "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+      "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+    ]},
+    {id:'093',name:'الضحى',ayahs:[
+      "وَٱلضُّحَىٰ",
+      "وَٱلَّيْلِ إِذَا سَجَىٰ",
+      "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+      "وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ",
+      "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ",
+      "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ",
+      "وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ",
+      "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ",
+      "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+      "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+      "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+    ]},
+    {id:'095',name:'التين',ayahs:[
+      "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلتِّينِ وَٱلزَّيْتُونِ",
+      "وَطُورِ سِينِينَ",
+      "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ",
+      "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ",
+      "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ",
+      "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ",
+      "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+      "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ",
+    ]},
+    {id:'097',name:'القدر',ayahs:[
+      "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+      "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
+      "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ",
+      "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍۢ",
+      "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ",
+    ]},
+    {id:'099',name:'الزلزلة',ayahs:[
+      "إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا",
+      "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا",
+      "وَقَالَ ٱلْإِنسَٰنُ مَا لَهَا",
+      "يَوْمَئِذٍۢ تُحَدِّثُ أَخْبَارَهَا",
+      "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا",
+      "يَوْمَئِذٍۢ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًۭا لِّيُرَوْا۟ أَعْمَٰلَهُمْ",
+      "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ",
+      "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ",
+    ]},
+    {id:'100',name:'العاديات',ayahs:[
+      "وَٱلْعَٰدِيَٰتِ ضَبْحًۭا",
+      "فَٱلْمُورِيَٰتِ قَدْحًۭا",
+      "فَٱلْمُغِيرَٰتِ صُبْحًۭا",
+      "فَأَثَرْنَ بِهِۦ نَقْعًۭا",
+      "فَوَسَطْنَ بِهِۦ جَمْعًا",
+      "إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌۭ",
+      "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌۭ",
+      "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ",
+      "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ",
+      "وَحُصِّلَ مَا فِى ٱلصُّدُورِ",
+      "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍۢ لَّخَبِيرٌۢ",
+    ]},
+    {id:'101',name:'القارعة',ayahs:[
+      "ٱلْقَارِعَةُ",
+      "مَا ٱلْقَارِعَةُ",
+      "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ",
+      "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ",
+      "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ",
+      "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+      "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ",
+      "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+      "فَأُمُّهُۥ هَاوِيَةٌۭ",
+      "وَمَآ أَدْرَىٰكَ مَا هِيَهْ",
+      "نَارٌ حَامِيَةٌۢ",
+    ]},
+    {id:'102',name:'التكاثر',ayahs:[
+      "أَلْهَىٰكُمُ ٱلتَّكَاثُرُ",
+      "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+      "كَلَّا سَوْفَ تَعْلَمُونَ",
+      "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+      "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ",
+      "لَتَرَوُنَّ ٱلْجَحِيمَ",
+      "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ",
+      "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ",
+    ]},
+    {id:'103',name:'العصر',ayahs:[
+      "وَٱلْعَصْرِ",
+      "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+      "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+    ]},
+    {id:'104',name:'الهمزة',ayahs:[
+      "وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ",
+      "ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ",
+      "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ",
+      "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ",
+      "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+      "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+      "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ",
+      "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌۭ",
+      "فِى عَمَدٍۢ مُّمَدَّدَةٍۭ",
+    ]},
+  ];
 
   var ACTS={};
 
@@ -1925,11 +2246,11 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
   ];
 
   ACTS.quran=function(){
-    hintEl.textContent='اسمع الآية الأول، بعدها قولها بصوتك، وبعدين التالي';
-    var si=(window.NOUR&&window.NOUR.level==='3-4')?1:0, ai=0, auto=false, cdTimer=null, ended=false;
+    hintEl.textContent='اسمع الآية، بعدها ردّ ورايا، وبعد شوية هينقلك للي بعدها';
+    var si=0, ai=0, auto=true, cdTimer=null, retried=false, finished=false;
     var audio=new Audio(); audio.preload='auto';
 
-    body.appendChild(el('p','act-lead','الطفل يسمع الآية الأول، وبعد كل آية وقفة يقول فيها هو الآية — زي التسميع في الفصل.'));
+    body.appendChild(el('p','act-lead','اسمع الآية الأول، وبعدها ردّ ورايا بصوتك، وبعد شوية هينقلك لوحده للآية اللي بعدها.'));
 
     var pick=el('div','qpick');
     var who=el('div','qwho','');
@@ -1937,11 +2258,12 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     var meta=el('div','qmeta','');
     var ctrl=el('div','act-row');
     var bListen=el('button','act-pill big','اسمع الآية');
-    var bNext=el('button','act-pill','التالي');
-    var bAuto=el('button','act-pill','تشغيل متواصل');
+    var bPrev=el('button','act-pill','اللي قبلها');
+    var bNext=el('button','act-pill','اللي بعدها');
+    var bRepeat=el('button','act-pill','ردّ ورايا');
 
     function stopAll(){
-      try{ audio.pause(); audio.currentTime=0; }catch(e){}
+      try{ audio.pause(); }catch(e){}
       if(cdTimer){ clearInterval(cdTimer); cdTimer=null; }
     }
     ACTS._stop=stopAll;
@@ -1953,8 +2275,12 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         bListen.textContent='بيشتغل…';
       } else if(kind==='repeat'){
         who.className='qwho turn';
-        who.innerHTML='<span class="av">د</span><span class="lbl">دورك انت — قول الآية بصوت عالي</span>';
+        who.innerHTML='<span class="av">د</span><span class="lbl">دورك انت — ردّ ورايا بصوت عالي</span>';
         bListen.textContent='اسمع تاني';
+      } else if(kind==='error'){
+        who.className='qwho';
+        who.innerHTML='<span class="av">!</span><span class="lbl">الملف مش راضي يشتغل — دوس «اسمع الآية» تاني</span>';
+        bListen.textContent='اسمع الآية';
       } else {
         who.className='qwho';
         who.innerHTML='<span class="av">ق</span><span class="lbl">القارئ: الشيخ محمود خليل الحصري</span>';
@@ -1970,25 +2296,28 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       verse.textContent=s.ayahs[ai];
       metaText('');
       state('idle');
-      bNext.disabled=false;
+      bPrev.disabled = (si===0 && ai===0);
+      bNext.disabled = false;
+      retried=false;
     }
     function play(){
       stopAll();
-      var s=SURAHS[si], url='audio/'+s.id+'-'+(ai+1)+'.mp3';
+      var s=SURAHS[si], url='audio/q/'+s.id+'-'+(ai+1)+'.mp3'+(retried?('?r='+Date.now()):'');
       state('play'); metaText('');
       audio.onended=function(){ toRepeat(); };
       audio.onerror=function(){
-        say(s.ayahs[ai]);
-        setTimeout(toRepeat, Math.max(2200, s.ayahs[ai].length*110));
+        if(!retried){ retried=true; setTimeout(play,400); return; }
+        state('error'); metaText('مش قادر أحمّل الآية');
       };
+      audio.playbackRate = SLOW;
       audio.src=url;
       var p=audio.play();
-      if(p && p.catch){ p.catch(function(){ audio.onerror(); }); }
+      if(p && p.catch){ p.catch(function(){ if(!retried){ retried=true; setTimeout(play,400); } else { state('error'); } }); }
     }
     function toRepeat(){
       state('repeat');
       if(auto){
-        var left=6;
+        var left=5;
         metaText('دورك… '+ar(left));
         cdTimer=setInterval(function(){
           left--;
@@ -1996,7 +2325,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           else metaText('دورك… '+ar(left));
         },1000);
       } else {
-        metaText('دورك… قولها وبعدين دوس «التالي»');
+        metaText('دورك… ردّ ورايا وبعدين دوس «اللي بعدها»');
       }
     }
     function goNext(){
@@ -2004,35 +2333,42 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       if(ai < s.ayahs.length-1){ ai++; setVerse(); if(auto) play(); }
       else {
         stopAll();
-        if(si < SURAHS.length-1){ si++; ai=0; setVerse(); addStar(1); tone('ok'); sparkle(verse); }
-        else { state('idle'); metaText('خلصت السور الخمسة — ما شاء الله'); addStar(2); tone('ok'); sparkle(verse); }
+        if(si < SURAHS.length-1){
+          si++; ai=0; setVerse(); addStar(2); tone('ok'); sparkle(verse); celebrate(verse,'خلصت سورة '+SURAHS[si-1].name+'!');
+          if(auto) play();
+        } else {
+          state('idle'); metaText('خلصت كل السور — ما شاء الله عليك');
+          addStar(3); tone('ok'); sparkle(verse); celebrate(verse,'ما شاء الله!');
+        }
       }
+    }
+    function goPrev(){
+      var s=SURAHS[si];
+      if(ai>0){ ai--; }
+      else if(si>0){ si--; ai=SURAHS[si].ayahs.length-1; }
+      else { return; }
+      setVerse(); if(auto) play();
     }
     function buildPick(){
       clear(pick);
       SURAHS.forEach(function(s,i){
         var b=el('button','act-pill',s.name); b.type='button';
         if(i===si) b.classList.add('on');
+        b.setAttribute('aria-label','سورة '+s.name);
         b.addEventListener('click',function(){
-          stopAll(); si=i; ai=0; buildPick(); setVerse();
+          stopAll(); si=i; ai=0; buildPick(); setVerse(); play();
         });
         pick.appendChild(b);
       });
     }
 
     bListen.addEventListener('click',play);
+    bRepeat.addEventListener('click',function(){ play(); });
     bNext.addEventListener('click',function(){ stopAll(); goNext(); });
-    bAuto.addEventListener('click',function(){
-      auto=!auto;
-      bAuto.classList.toggle('on',auto);
-      bAuto.textContent = auto ? 'متواصل: شغال' : 'تشغيل متواصل';
-      if(auto && !audio.paused===false){} // no-op
-      if(auto && verse.textContent && (audio.paused||audio.ended)) play();
-      if(!auto && cdTimer){ clearInterval(cdTimer); cdTimer=null; metaText('دورك… قولها وبعدين دوس «التالي»'); }
-    });
+    bPrev.addEventListener('click',function(){ stopAll(); goPrev(); });
 
     body.appendChild(pick); body.appendChild(who); body.appendChild(verse); body.appendChild(meta); body.appendChild(ctrl);
-    ctrl.appendChild(bListen); ctrl.appendChild(bNext); ctrl.appendChild(bAuto);
+    ctrl.appendChild(bListen); ctrl.appendChild(bRepeat); ctrl.appendChild(bPrev); ctrl.appendChild(bNext);
 
     /* record-and-listen: only when the browser allows the mic (https) */
     if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.isSecureContext){
@@ -2939,8 +3275,10 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       try{ if(localStorage.getItem('nour-audio-ready')==='1' && dln) dln.textContent='الأصوات متخزنة — شغالة من غير إنترنت.'; }catch(e){}
       dl.addEventListener('click',function(){
         var urls=[]; SU.forEach(function(s){ for(var i=1;i<=s[1];i++) urls.push('audio/'+s[0]+'-'+i+'.mp3'); });
+        var QURAN=["q/001-1.mp3","q/001-2.mp3","q/001-3.mp3","q/001-4.mp3","q/001-5.mp3","q/001-6.mp3","q/001-7.mp3","q/093-1.mp3","q/093-10.mp3","q/093-11.mp3","q/093-2.mp3","q/093-3.mp3","q/093-4.mp3","q/093-5.mp3","q/093-6.mp3","q/093-7.mp3","q/093-8.mp3","q/093-9.mp3","q/094-1.mp3","q/094-2.mp3","q/094-3.mp3","q/094-4.mp3","q/094-5.mp3","q/094-6.mp3","q/094-7.mp3","q/094-8.mp3","q/095-1.mp3","q/095-2.mp3","q/095-3.mp3","q/095-4.mp3","q/095-5.mp3","q/095-6.mp3","q/095-7.mp3","q/095-8.mp3","q/097-1.mp3","q/097-2.mp3","q/097-3.mp3","q/097-4.mp3","q/097-5.mp3","q/099-1.mp3","q/099-2.mp3","q/099-3.mp3","q/099-4.mp3","q/099-5.mp3","q/099-6.mp3","q/099-7.mp3","q/099-8.mp3","q/100-1.mp3","q/100-10.mp3","q/100-11.mp3","q/100-2.mp3","q/100-3.mp3","q/100-4.mp3","q/100-5.mp3","q/100-6.mp3","q/100-7.mp3","q/100-8.mp3","q/100-9.mp3","q/101-1.mp3","q/101-10.mp3","q/101-11.mp3","q/101-2.mp3","q/101-3.mp3","q/101-4.mp3","q/101-5.mp3","q/101-6.mp3","q/101-7.mp3","q/101-8.mp3","q/101-9.mp3","q/102-1.mp3","q/102-2.mp3","q/102-3.mp3","q/102-4.mp3","q/102-5.mp3","q/102-6.mp3","q/102-7.mp3","q/102-8.mp3","q/103-1.mp3","q/103-2.mp3","q/103-3.mp3","q/104-1.mp3","q/104-2.mp3","q/104-3.mp3","q/104-4.mp3","q/104-5.mp3","q/104-6.mp3","q/104-7.mp3","q/104-8.mp3","q/104-9.mp3","q/105-1.mp3","q/105-2.mp3","q/105-3.mp3","q/105-4.mp3","q/105-5.mp3","q/106-1.mp3","q/106-2.mp3","q/106-3.mp3","q/106-4.mp3","q/107-1.mp3","q/107-2.mp3","q/107-3.mp3","q/107-4.mp3","q/107-5.mp3","q/107-6.mp3","q/107-7.mp3","q/108-1.mp3","q/108-2.mp3","q/108-3.mp3","q/109-1.mp3","q/109-2.mp3","q/109-3.mp3","q/109-4.mp3","q/109-5.mp3","q/109-6.mp3","q/110-1.mp3","q/110-2.mp3","q/110-3.mp3","q/111-1.mp3","q/111-2.mp3","q/111-3.mp3","q/111-4.mp3","q/111-5.mp3","q/112-1.mp3","q/112-2.mp3","q/112-3.mp3","q/112-4.mp3","q/113-1.mp3","q/113-2.mp3","q/113-3.mp3","q/113-4.mp3","q/113-5.mp3","q/114-1.mp3","q/114-2.mp3","q/114-3.mp3","q/114-4.mp3","q/114-5.mp3","q/114-6.mp3"];
         var VOICE=["a1.mp3", "a10.mp3", "a11.mp3", "a12.mp3", "a2.mp3", "a3.mp3", "a4.mp3", "a5.mp3", "a6.mp3", "a7.mp3", "a8.mp3", "a9.mp3", "aq.mp3", "bw1.mp3", "bw2.mp3", "bw3.mp3", "bw4.mp3", "c1.mp3", "c2.mp3", "c3.mp3", "c4.mp3", "c5.mp3", "c6.mp3", "cq.mp3", "cw.mp3", "e-a.mp3", "e-b.mp3", "e-c.mp3", "e-d.mp3", "e-e.mp3", "e-f.mp3", "e-g.mp3", "e-h.mp3", "e-i.mp3", "e-j.mp3", "e-k.mp3", "e-l.mp3", "e-m.mp3", "e-n.mp3", "e-o.mp3", "e-p.mp3", "e-q.mp3", "e-r.mp3", "e-s.mp3", "e-t.mp3", "e-u.mp3", "e-v.mp3", "e-w.mp3", "e-x.mp3", "e-y.mp3", "e-z.mp3", "f1.mp3", "f2.mp3", "f3.mp3", "f4.mp3", "f5.mp3", "f6.mp3", "fq.mp3", "great.mp3", "h-0-0.mp3", "h-0-1.mp3", "h-0-2.mp3", "h-0-3.mp3", "h-1-0.mp3", "h-1-1.mp3", "h-1-2.mp3", "h-1-3.mp3", "h-2-0.mp3", "h-2-1.mp3", "h-2-2.mp3", "h-2-3.mp3", "h-3-0.mp3", "h-3-1.mp3", "h-3-2.mp3", "h-3-3.mp3", "h-4-0.mp3", "h-4-1.mp3", "h-4-2.mp3", "h-4-3.mp3", "h-5-0.mp3", "h-5-1.mp3", "h-5-2.mp3", "h-5-3.mp3", "h1.mp3", "h2.mp3", "h3.mp3", "l1.mp3", "l10.mp3", "l11.mp3", "l12.mp3", "l13.mp3", "l14.mp3", "l15.mp3", "l16.mp3", "l17.mp3", "l18.mp3", "l19.mp3", "l2.mp3", "l20.mp3", "l21.mp3", "l22.mp3", "l23.mp3", "l24.mp3", "l25.mp3", "l26.mp3", "l27.mp3", "l28.mp3", "l3.mp3", "l4.mp3", "l5.mp3", "l6.mp3", "l7.mp3", "l8.mp3", "l9.mp3", "m1.mp3", "m2.mp3", "m3.mp3", "md1.mp3", "md2.mp3", "md3.mp3", "mdok.mp3", "mq.mp3", "mq2.mp3", "n1.mp3", "n10.mp3", "n2.mp3", "n3.mp3", "n4.mp3", "n5.mp3", "n6.mp3", "n7.mp3", "n8.mp3", "n9.mp3", "ok.mp3", "ok2.mp3", "pb-bed.mp3", "pb-cat.mp3", "pb-dog.mp3", "pb-map.mp3", "pb-pig.mp3", "pb-sun.mp3", "ph-a.mp3", "ph-b.mp3", "ph-c.mp3", "ph-d.mp3", "ph-e.mp3", "ph-g.mp3", "ph-i.mp3", "ph-m.mp3", "ph-n.mp3", "ph-o.mp3", "ph-ok.mp3", "ph-p.mp3", "ph-q.mp3", "ph-s.mp3", "ph-t.mp3", "ph-u.mp3", "pw-bed.mp3", "pw-cat.mp3", "pw-dog.mp3", "pw-map.mp3", "pw-pig.mp3", "pw-sun.mp3", "q1.mp3", "q2.mp3", "q3.mp3", "s-a.mp3", "s-b.mp3", "s-d.mp3", "s-l.mp3", "s-m.mp3", "s-q.mp3", "s-r.mp3", "s-s.mp3", "s-sh.mp3", "s-w.mp3", "try.mp3", "v1.mp3", "v2.mp3", "v3.mp3", "v4.mp3", "v5.mp3", "v6.mp3", "v7.mp3", "v8.mp3", "v9.mp3", "w1.mp3", "w2.mp3", "w3.mp3", "w4.mp3", "wgood.mp3", "wq.mp3", "ww1.mp3", "ww2.mp3", "ww3.mp3", "ww4.mp3"];
         VOICE.forEach(function(n){ urls.push('voice/'+n); });
+        QURAN.forEach(function(n){ urls.push('audio/'+n); });
         dl.disabled=true; var done=0;
         caches.open('nour-audio-v2').then(function(c){
           (function next(){

@@ -748,6 +748,25 @@ html[data-theme="dark"] .cheer{background:radial-gradient(circle at 50% 45%,rgba
 html[data-theme="dark"] .hcard{background:#122036;border-color:#22304a}
 html[data-theme="dark"] .hcard b,html[data-theme="dark"] .hword{color:#e8f0ff}
 html[data-theme="dark"] .hopt small{color:#9fb0c8}
+
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.acard{border:2px solid #E2EAF6;background:#fff;border-radius:18px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,box-shadow .2s;font-family:'Cairo',sans-serif}
+.acard:hover{transform:translateY(-3px);box-shadow:0 14px 22px -20px #172554}
+.acard.on{border-color:#FFC53D;background:#FFF8E8}
+.acard .aemo img{width:34px;height:34px;display:block}
+.acard .aname{font-size:12px;font-weight:800;color:#172554}
+.astage{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;border-radius:22px;background:#F7FBFF;border:1px solid #E7EEF8}
+.astage .aemo{font-size:44px}
+.astage .aemo.big img{width:68px;height:68px}
+.astage .aname{font-size:22px;font-weight:800;color:#172554;font-family:'Tajawal',sans-serif}
+.astage .ahab{font-size:13px;color:#c07a00;font-weight:800}
+.astage2{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+.aqemo img{width:76px;height:76px;display:block}
+.aqname{font-size:26px;font-weight:800;color:#172554;font-family:'Tajawal',sans-serif}
+html[data-theme="dark"] .acard{background:#122036;border-color:#22304a}
+html[data-theme="dark"] .acard .aname,html[data-theme="dark"] .astage .aname,html[data-theme="dark"] .aqname{color:#e8f0ff}
+html[data-theme="dark"] .astage{background:#101a2b;border-color:#22304a}
+@media (max-width:620px){.agrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -890,6 +909,13 @@ html[data-theme="dark"] .hopt small{color:#9fb0c8}
           <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy" style="object-position:50% 74%"><div class="glyph"><svg class="ill"><use href="#il-bird"/></svg></div></div>
           <h3>الإنجليزي</h3>
           <p>حروف A لـ Z بالصوت والنطق، كلمة وصورة لكل حرف، واسمع واختار — تمهيد لغة إنجليزية مبسّط.</p>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
+        </div>
+        <div class="card mint" data-act="animals" data-title="الحيوانات وأماكنها">
+          <span class="live-badge"><i></i>تفاعلي</span>
+          <div class="cardart"><img src="img/art-4.jpg" alt="" loading="lazy" style="object-position:50% 62%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
+          <h3>الحيوانات وأماكنها</h3>
+          <p>١٢ حيوان بأسمائهم المسموعة، وتعرف فين بيعيش كل واحد: غابة ولا مزرعة ولا بحر.</p>
           <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
         </div>
         <div class="card mint" data-act="speech" data-title="النطق والتخاطب">
@@ -2083,6 +2109,74 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         });
         stage.appendChild(row);
         setTimeout(function(){ voice(cur[0]); },350);
+      }
+      ask();
+    });
+  };
+
+  /* ---------- animals ---------- */
+  var ANIMALS=[['a1','الأسد','img/animals/1f981.svg','غابة','h1'],['a2','الفيل','img/animals/1f418.svg','غابة','h1'],['a3','الزرافة','img/animals/1f992.svg','غابة','h1'],
+    ['a4','القطة','img/animals/1f431.svg','مزرعة','h2'],['a5','الكلب','img/animals/1f436.svg','مزرعة','h2'],['a6','البقرة','img/animals/1f42e.svg','مزرعة','h2'],
+    ['a7','الحصان','img/animals/1f434.svg','مزرعة','h2'],['a8','الديك','img/animals/1f413.svg','مزرعة','h2'],['a9','السمكة','img/animals/1f41f.svg','بحر','h3'],
+    ['a10','العصفور','img/animals/1f426.svg','غابة','h1'],['a11','القرد','img/animals/1f412.svg','غابة','h1'],['a12','الخروف','img/animals/1f411.svg','مزرعة','h2']];
+  ACTS.animals=function(){
+    hintEl.textContent='دوس على أي حيوان تسمع اسمه وتعرف فين بيعيش';
+    var intro=el('p','act-lead','اختار حيوان تسمع اسمه، وتعرف مكانه: غابة ولا مزرعة ولا بحر.');
+    body.appendChild(intro);
+    var grid=el('div','agrid');
+    var stage=el('div','astage');
+    stage.innerHTML='<span class="aemo">🐾</span><span class="aname">دوس على حيوان</span><span class="ahab">—</span>';
+    ANIMALS.forEach(function(A){
+      var b=el('button','acard','<span class="aemo"><img src="'+A[2]+'" alt=""></span><span class="aname">'+A[1]+'</span>');
+      b.type='button'; b.setAttribute('aria-label',A[1]);
+      b.addEventListener('click',function(){
+        grid.querySelectorAll('.acard.on').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        stage.innerHTML='<span class="aemo big"><img src="'+A[2]+'" alt=""></span><span class="aname">'+A[1]+'</span><span class="ahab">بيعيش في '+A[3]+'</span>';
+        tone('ok'); voice(A[0]); setTimeout(function(){ voice(A[4]); },900); sparkle(b); addStar(1);
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(stage); body.appendChild(grid);
+    var play=el('button','act-pill','العب: فين بيعيش؟ — ٥ أسئلة'); play.type='button';
+    body.appendChild(play);
+    play.addEventListener('click',function(){
+      if(play.parentNode) play.parentNode.removeChild(play);
+      if(intro.parentNode) intro.parentNode.removeChild(intro);
+      var g=el('div','astage2'), lead=el('p','act-lead','');
+      body.appendChild(lead); body.appendChild(g);
+      var round=0, right=0, locked=false, cur=null;
+      function ask(){
+        if(right>=5){
+          clear(g);
+          g.appendChild(el('p','q','★ ★ ★ عرفت أماكن الحيوانات. برافو يا بطل!'));
+          var again=el('button','act-pill','العبه تاني'); again.type='button';
+          again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
+          g.appendChild(again); return;
+        }
+        round++; locked=false; clear(g);
+        lead.textContent='سؤال '+ar(round)+' من ٥ — نجومك: '+ar(right);
+        cur=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];
+        g.appendChild(el('div','aqemo','<img src="'+cur[2]+'" alt="">'));
+        g.appendChild(el('div','aqname',cur[1]));
+        var hear=el('button','act-pill','اسمع السؤال'); hear.type='button';
+        hear.addEventListener('click',function(){ voice('aq'); setTimeout(function(){ voice(cur[0]); },700); });
+        g.appendChild(hear);
+        var row=el('div','mrow');
+        [['غابة','h1','img/animals/1f333.svg'],['مزرعة','h2','img/animals/1f69c.svg'],['بحر','h3','img/animals/1f30a.svg']].forEach(function(H){
+          var b=el('button','shapebtn wide hopt','<img src="'+H[2]+'" alt="" style="width:38px;height:38px"><small>'+H[0]+'</small>');
+          b.type='button';
+          b.addEventListener('click',function(){
+            if(locked) return;
+            if(H[1]===cur[4]){
+              locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+              setTimeout(ask,1000);
+            } else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){ b.classList.remove('no'); },500); }
+          });
+          row.appendChild(b);
+        });
+        g.appendChild(row);
+        setTimeout(function(){ voice('aq'); setTimeout(function(){ voice(cur[0]); },700); },300);
       }
       ask();
     });

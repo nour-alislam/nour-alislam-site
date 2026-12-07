@@ -714,6 +714,40 @@ html[data-theme="dark"] .credits{opacity:.7}
 
 footer .foot-art{max-height:210px;width:auto;display:block;border-radius:18px}
 @media (max-width:900px){footer .foot-art{max-height:260px}}
+
+.cheer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 45%,rgba(255,244,205,.97),rgba(255,255,255,.92));border-radius:24px;opacity:0;transform:scale(.92);transition:opacity .2s,transform .32s cubic-bezier(.2,1.4,.5,1);z-index:30;pointer-events:none}
+.cheer.on{opacity:1;transform:scale(1)}
+.cheer b{font-family:'Tajawal',sans-serif;font-size:27px;color:#c07a00;font-weight:800}
+.cheer .cst{font-size:58px;line-height:1;color:#FFB02E;animation:cpop .55s ease}
+@keyframes cpop{0%{transform:scale(.2) rotate(-25deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+html[data-theme="dark"] .cheer{background:radial-gradient(circle at 50% 45%,rgba(60,48,16,.96),rgba(15,26,44,.94))}
+
+.cheer{background:radial-gradient(circle at 50% 42%,#FFF6D6 0%,#FFE9A8 45%,#FFFDF6 100%)!important}
+.cheer .cst{font-size:86px!important;filter:drop-shadow(0 12px 18px rgba(200,140,0,.35))}
+.cheer b{font-size:32px!important}
+.cheer small{font-family:'Tajawal',sans-serif;font-size:14px;color:#8a6a12;margin-top:2px}
+.cburst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cburst i{position:absolute;left:50%;top:50%;width:9px;height:14px;border-radius:3px;opacity:0;animation:burst .95s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.actov-panel{animation:apop .26s cubic-bezier(.2,1.3,.5,1)}
+.act-btn{min-height:56px}
+@media (max-width:620px){.act-btn{min-height:60px;font-size:19px}.lgrid button{min-height:52px}}
+
+.hteach{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0 16px}
+.hcard{border:2px solid #E2EAF6;background:#fff;border-radius:22px;padding:14px 18px;min-width:104px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,box-shadow .2s;font-family:'Cairo',sans-serif}
+.hcard:hover{transform:translateY(-3px);box-shadow:0 14px 24px -20px #172554}
+.hcard.on{border-color:#FFC53D;background:#FFF8E8}
+.hcard b{font-size:34px;color:#172554;line-height:1.1}
+.hcard span{font-size:14px;font-weight:800;color:#c07a00}
+.hcard small{font-size:11.5px;color:#7b8aa0}
+.hstage{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+.hword{font-family:'Tajawal',sans-serif;font-size:40px;font-weight:800;color:#172554;letter-spacing:1px}
+.hopt{gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hopt .hsign{font-size:34px;line-height:1;color:#c07a00}
+.hopt small{font-size:12px;color:#5b6b80;font-family:'Cairo',sans-serif}
+html[data-theme="dark"] .hcard{background:#122036;border-color:#22304a}
+html[data-theme="dark"] .hcard b,html[data-theme="dark"] .hword{color:#e8f0ff}
+html[data-theme="dark"] .hopt small{color:#9fb0c8}
 </style>
 </head>
 <body>
@@ -828,6 +862,13 @@ footer .foot-art{max-height:210px;width:auto;display:block;border-radius:18px}
           <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy"><div class="glyph"><svg class="ill"><use href="#il-lion"/></svg></div></div>
           <h3>تعليم الحروف</h3>
           <p>حروف وكلمات وتأسيس قراءة وكتابة على مراحل، من أول الحرف لحد الجملة.</p>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
+        </div>
+        <div class="card sky" data-act="harakat" data-title="الحركات والمد">
+          <span class="live-badge"><i></i>تفاعلي</span>
+          <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy" style="object-position:50% 18%"><div class="glyph"><svg class="ill"><use href="#il-owl"/></svg></div></div>
+          <h3>الحركات والمد</h3>
+          <p>الفتحة والكسرة والضمة بتغيّر صوت الحرف، بأمثلة مسموعة وبعدها لعبة اختيار بنجوم.</p>
           <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
         </div>
         <div class="card sky" data-act="numbers" data-title="الأرقام والحساب">
@@ -1374,6 +1415,23 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     }catch(e){}
   }
+  var vEl=null;
+  function voice(name,rate){
+    try{
+      if(!vEl) vEl=new Audio();
+      vEl.pause(); vEl.src='voice/'+name+'.mp3'; vEl.playbackRate=rate||1;
+      try{ vEl.currentTime=0; }catch(e){}
+      var pr=vEl.play(); if(pr&&pr.catch) pr.catch(function(){});
+    }catch(e){}
+  }
+  function celebrate(host,txt){
+    try{
+      var w=el('div','cheer','<span class="cst">★</span><b>'+(txt||'أحسنت!')+'</b>');
+      body.appendChild(w);
+      setTimeout(function(){ w.classList.add('on'); },20);
+      setTimeout(function(){ w.classList.remove('on'); setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); },260); },1250);
+    }catch(e){}
+  }
   function addStar(n){
     stars+= (n||1); starEl.textContent='★ '+ar(stars);
     if(window.NOUR) window.NOUR.star(curKey);
@@ -1406,13 +1464,13 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     var stage=el('div','lstage');
     stage.innerHTML='<span class="big-l">؟</span><span class="word">دوس على حرف</span><span class="hintw">هتلاقي الحرف والكلمة اللي تبدأ بيه</span>';
     var grid=el('div','lgrid');
-    LETTERS.forEach(function(L){
+    LETTERS.forEach(function(L,li){
       var b=el('button','act-btn',L[0]); b.type='button'; b.setAttribute('aria-label','حرف '+L[1]);
       b.addEventListener('click',function(){
         grid.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on');});
         b.classList.add('on');
         stage.innerHTML='<span class="big-l">'+L[0]+'</span><span class="word"><em>'+L[2].charAt(0)+'</em>'+L[2].slice(1)+'</span><span class="hintw">'+L[1]+' · '+L[2]+'</span>';
-        tone('ok'); say(L[1]+'، '+L[2]); sparkle(stage); addStar(1);
+        tone('ok'); voice('l'+(li+1)); sparkle(stage); celebrate(stage); addStar(1);
       });
       grid.appendChild(b);
     });
@@ -1441,7 +1499,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           if(this.classList.contains('counted')) return;
           this.classList.add('counted'); counted++;
           bar.textContent=ar(counted);
-          tone('beep'); say(ar(counted));
+          tone('beep'); voice('n'+Math.min(counted,10));
           if(counted===n) bar.textContent=ar(counted)+' — كده عدّيتهم كلهم، اختار الرقم';
         });
         items.appendChild(b);
@@ -1456,13 +1514,13 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           if(locked) return;
           if(v===n){
             locked=true; b.classList.add('ok'); right++; addStar(1);
-            tone('ok'); say('برافو! '+ar(n)); sparkle(b);
+            tone('ok'); voice('ok'); sparkle(b); celebrate(b);
             score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
             setTimeout(function(){
               if(right>=5){ finish(); } else { newRound(); }
             },850);
           } else {
-            b.classList.add('no'); tone('bad');
+            b.classList.add('no'); tone('bad'); voice('try');
             setTimeout(function(){b.classList.remove('no');},500);
           }
         });
@@ -1498,10 +1556,10 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         var b=el('button','pic','<svg><use href="'+w[1]+'"/></svg><span>'+w[0]+'</span>'); b.type='button';
         b.addEventListener('click',function(){
           if(w[0]===target[0]){
-            b.classList.add('ok'); tone('ok'); say('صح! '+w[0]); sparkle(b); addStar(1);
+            b.classList.add('ok'); tone('ok'); voice('ok'); sparkle(b); celebrate(b); addStar(1);
             setTimeout(newRound,900);
           } else {
-            b.classList.add('no'); tone('bad');
+            b.classList.add('no'); tone('bad'); voice('try');
             setTimeout(function(){b.classList.remove('no');},500);
           }
         });
@@ -1682,7 +1740,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       body.appendChild(rrow);
     }
 
-    body.appendChild(el('p','qnote','المصحف المعلّم: الشيخ محمود خليل الحصري، والأطفال بيرددوا وراه آية آية. الطريقة في الحضانة تُعتمد من الإدارة.'));
+    body.appendChild(el('p','qnote','تلاوة: الشيخ محمود خليل الحصري (مرتل). الطريقة في الحضانة تُعتمد من الإدارة.'));
     buildPick(); setVerse();
   };
 
@@ -1757,13 +1815,13 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           if(o[1]){
             b.classList.add('ok'); b.dataset.done='1';
             fb.className='fbline ok'; fb.textContent='برافو! '+s[2];
-            tone('ok'); say('برافو'); sparkle(b); addStar(1);
+            tone('ok'); voice('ok'); sparkle(b); celebrate(b); addStar(1);
             setTimeout(function(){
               idx++; render();
             },1500);
           } else {
             b.classList.add('no'); fb.className='fbline no'; fb.textContent='خلينا نفكر تاني… إيه اللي يخلي الكل مبسوط؟';
-            tone('bad');
+            tone('bad'); voice('try');
             setTimeout(function(){b.classList.remove('no');},600);
           }
         });
@@ -1789,10 +1847,10 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       stage.appendChild(b);
     }
     function ok(btn,msg){
-      locked=true; btn.classList.add('ok'); right++; addStar(1); tone('ok'); say(msg); sparkle(btn); head();
+      locked=true; btn.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(btn); celebrate(btn); head();
       setTimeout(function(){ locked=false; ask(); },950);
     }
-    function wrong(btn){ btn.classList.add('no'); tone('bad'); setTimeout(function(){btn.classList.remove('no');},500); }
+    function wrong(btn){ btn.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){btn.classList.remove('no');},500); }
     function nums(correct,n,optN){
       var opts=[correct];
       while(opts.length<optN){ var c=Math.max(1,Math.min(n+3,correct+Math.floor(Math.random()*5)-2)); if(opts.indexOf(c)<0) opts.push(c); }
@@ -1810,6 +1868,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       round++; head(); clear(stage); locked=false;
       var t=(round-1)%5;
       if(t===0) qCount(); else if(t===1) qShape(); else if(t===2) qSize(); else if(t===3) qMore(); else qSum();
+      if(t===0) voice('q1'); else voice('q2');
     }
     function qCount(){
       var mx=small?5:9, n=2+Math.floor(Math.random()*(mx-1));
@@ -1915,7 +1974,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         stage.innerHTML='<span class="big-l">'+E[0]+E[0].toLowerCase()+'</span>'
           + (E[3]?'<span class="enpic"><svg><use href="'+E[3]+'"/></svg></span>':'')
           + '<span class="word">'+E[1]+'</span><span class="hintw">'+E[2]+'</span>';
-        tone('ok'); sayEn(E[0]+'. '+E[1]); sparkle(stage); addStar(1);
+        tone('ok'); voice('e-'+E[0].toLowerCase()); sparkle(stage); celebrate(stage); addStar(1);
       });
       grid.appendChild(b);
     });
@@ -1924,7 +1983,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     replay.addEventListener('click',function(){
       var on=grid.querySelector('button.on'); if(!on) return;
       var L=EN.filter(function(E){return E[0]===on.querySelector('b').textContent;})[0];
-      if(L) sayEn(L[0]+'. '+L[1]);
+      if(L) voice('e-'+L[0].toLowerCase());
     });
     body.appendChild(replay);
 
@@ -1955,16 +2014,77 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           var b=el('button','act-btn','<b>'+E[0]+'</b>'); b.type='button';
           b.addEventListener('click',function(){
             if(locked) return;
-            if(E[0]===cur[0]){ locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); sayEn('Yes! '+cur[1]); sparkle(b);
+            if(E[0]===cur[0]){ locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
               setTimeout(nextQ,900); }
-            else { b.classList.add('no'); tone('bad'); setTimeout(function(){b.classList.remove('no');},500); }
+            else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){b.classList.remove('no');},500); }
           });
           box.appendChild(b);
         });
-        setTimeout(function(){ sayEn(cur[1]); },320);
+        setTimeout(function(){ voice('e-'+cur[0].toLowerCase()); },320);
       }
-      hear.addEventListener('click',function(){ if(cur) sayEn(cur[1]); });
+      hear.addEventListener('click',function(){ if(cur) voice('e-'+cur[0].toLowerCase()); });
       nextQ();
+    });
+  };
+
+  /* ---------- harakat (short vowels) ---------- */
+  var HARW=[['v1','بَاب','فتحة'],['v2','قَلَم','فتحة'],['v3','وَلَد','فتحة'],
+            ['v4','بِنْت','كسرة'],['v5','سِكَّة','كسرة'],['v6','تِين','كسرة'],
+            ['v7','بُطَّة','ضمة'],['v8','جُبَّة','ضمة'],['v9','نُور','ضمة']];
+  ACTS.harakat=function(){
+    hintEl.textContent='الحركة بتغيّر صوت الحرف: فتحة، كسرة، ضمة — اسمع الكلمة واختار';
+    var intro=el('p','act-lead','أول حاجة: دوس على كل حركة تسمع مثالها، وبعدها العب الاختيار.');
+    body.appendChild(intro);
+    var teach=el('div','hteach');
+    [['فتحة','بَـ','v1','بَاب'],['كسرة','بِـ','v4','بِنْت'],['ضمة','بُـ','v7','بُطَّة']].forEach(function(t){
+      var b=el('button','hcard','<b>'+t[1]+'</b><span>'+t[0]+'</span><small>'+t[3]+'</small>');
+      b.type='button';
+      b.addEventListener('click',function(){ tone('ok'); voice(t[2]); b.classList.add('on');
+        setTimeout(function(){ b.classList.remove('on'); },700); });
+      teach.appendChild(b);
+    });
+    body.appendChild(teach);
+    var play=el('button','act-pill','ابدأ اللعبة — ٥ أسئلة'); play.type='button';
+    body.appendChild(play);
+    var stage=el('div','hstage'), lead=el('p','act-lead','');
+    play.addEventListener('click',function(){
+      play.parentNode.removeChild(play);
+      if(intro.parentNode) intro.parentNode.removeChild(intro);
+      if(teach.parentNode) teach.parentNode.removeChild(teach);
+      body.appendChild(lead); body.appendChild(stage);
+      var round=0, right=0, locked=false, cur=null;
+      function ask(){
+        if(right>=5){
+          clear(stage);
+          stage.appendChild(el('p','q','★ ★ ★ عرفت الحركات كلها. برافو يا بطل!'));
+          var again=el('button','act-pill','العبه تاني'); again.type='button';
+          again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode)again.parentNode.removeChild(again); ask(); });
+          stage.appendChild(again); return;
+        }
+        round++; locked=false; clear(stage);
+        lead.textContent='سؤال '+ar(round)+' من ٥ — نجومك: '+ar(right);
+        cur=HARW[Math.floor(Math.random()*HARW.length)];
+        var hear=el('button','act-pill big','اسمع الكلمة'); hear.type='button';
+        hear.addEventListener('click',function(){ voice(cur[0]); });
+        stage.appendChild(hear);
+        var word=el('div','hword',cur[1]); stage.appendChild(word);
+        var row=el('div','mrow');
+        ['فتحة','كسرة','ضمة'].forEach(function(name){
+          var b=el('button','shapebtn wide hopt','<span class="hsign">'+({'فتحة':'َ','كسرة':'ِ','ضمة':'ُ'})[name]+'</span><small>'+name+'</small>');
+          b.type='button';
+          b.addEventListener('click',function(){
+            if(locked) return;
+            if(name===cur[2]){
+              locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+              setTimeout(ask,1000);
+            } else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){ b.classList.remove('no'); },500); }
+          });
+          row.appendChild(b);
+        });
+        stage.appendChild(row);
+        setTimeout(function(){ voice(cur[0]); },350);
+      }
+      ask();
     });
   };
 
@@ -2039,478 +2159,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     </div>
   </div>
 </div>
-<script>
-(function(){
-  var ov=document.getElementById('actov'); if(!ov) return;
-  var body=document.getElementById('actBody'), titleEl=document.getElementById('actTitle');
-  var glyphUse=document.querySelector('#actGlyph use'), hintEl=document.getElementById('actHint'), starEl=document.getElementById('actStars');
-  var stars=0, lastFocus=null, curKey=null;
 
-  function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
-  function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
-  function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
-
-  var ac=null;
-  function tone(kind){
-    try{
-      if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
-      if(ac.state==='suspended') ac.resume();
-      var seq = kind==='ok' ? [[660,0],[880,.09],[1180,.18]] : kind==='bad' ? [[300,0],[220,.12]] : [[520,0]];
-      seq.forEach(function(p){
-        var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+p[1];
-        o.type='sine'; o.frequency.value=p[0];
-        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(.16,t+.02);
-        g.gain.exponentialRampToValueAtTime(.0001,t+.22);
-        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.24);
-      });
-    }catch(e){}
-  }
-  function say(txt){
-    try{
-      if(!window.speechSynthesis) return;
-      var u=new SpeechSynthesisUtterance(txt); u.lang='ar-EG'; u.rate=.92; u.pitch=1.05;
-      var vs=speechSynthesis.getVoices()||[];
-      for(var i=0;i<vs.length;i++){ if(/^ar/i.test(vs[i].lang)){ u.voice=vs[i]; break; } }
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
-    }catch(e){}
-  }
-  function addStar(n){
-    stars+= (n||1); starEl.textContent='★ '+ar(stars);
-    if(window.NOUR) window.NOUR.star(curKey);
-  }
-  function sparkle(host){
-    var r=host.getBoundingClientRect(), p=body.getBoundingClientRect();
-    for(var i=0;i<9;i++){
-      var s=el('span','sparkle', '★');
-      s.style.left=(r.left-p.left+r.width/2-10)+'px';
-      s.style.top=(r.top-p.top+r.height/2-10)+'px';
-      s.style.color=['#FFC53D','#FF8FA3','#7BD88F','#6AA7FF','#C08BFF'][i%5];
-      s.style.setProperty('--dx',(Math.random()*120-60).toFixed(0)+'px');
-      s.style.setProperty('--dy',(-30-Math.random()*70).toFixed(0)+'px');
-      body.appendChild(s);
-      (function(node){setTimeout(function(){if(node.parentNode)node.parentNode.removeChild(node);},760);})(s);
-    }
-  }
-
-  /* ---------- letters ---------- */
-  var LETTERS=[['أ','ألف','أسد'],['ب','باء','بطة'],['ت','تاء','تفاحة'],['ث','ثاء','ثعلب'],['ج','جيم','جمل'],['ح','حاء','حصان'],['خ','خاء','خروف'],
-    ['د','دال','دجاجة'],['ذ','ذال','ذئب'],['ر','راء','رمان'],['ز','زاي','زرافة'],['س','سين','سمكة'],['ش','شين','شمس'],['ص','صاد','صقر'],
-    ['ض','ضاد','ضفدع'],['ط','طاء','طاووس'],['ظ','ظاء','ظرف'],['ع','عين','عنب'],['غ','غين','غزال'],['ف','فاء','فيل'],['ق','قاف','قمر'],
-    ['ك','كاف','كتاب'],['ل','لام','ليمون'],['م','ميم','موز'],['ن','نون','نحلة'],['ه','هاء','هدهد'],['و','واو','وردة'],['ي','ياء','يد']];
-
-  var ACTS={};
-
-  ACTS.letters=function(){
-    hintEl.textContent='دوس على أي حرف، هيظهر ويتنطق مع كلمة تبدأ بيه';
-    body.appendChild(el('p','act-lead','اختار حرف من الـ ٢٨ حرف — كل حرف معاه كلمة وصورة.'));
-    var stage=el('div','lstage');
-    stage.innerHTML='<span class="big-l">؟</span><span class="word">دوس على حرف</span><span class="hintw">هتلاقي الحرف والكلمة اللي تبدأ بيه</span>';
-    var grid=el('div','lgrid');
-    LETTERS.forEach(function(L){
-      var b=el('button','act-btn',L[0]); b.type='button'; b.setAttribute('aria-label','حرف '+L[1]);
-      b.addEventListener('click',function(){
-        grid.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on');});
-        b.classList.add('on');
-        stage.innerHTML='<span class="big-l">'+L[0]+'</span><span class="word"><em>'+L[2].charAt(0)+'</em>'+L[2].slice(1)+'</span><span class="hintw">'+L[1]+' · '+L[2]+'</span>';
-        tone('ok'); say(L[1]+'، '+L[2]); sparkle(stage); addStar(1);
-      });
-      grid.appendChild(b);
-    });
-    body.appendChild(grid); body.appendChild(stage);
-  };
-
-  /* ---------- numbers ---------- */
-  ACTS.numbers=function(){
-    hintEl.textContent='دوس على كل شكل تحسبه، وبعدها اختار الرقم الصح';
-    var box=el('div','nstage'), items=el('div','numitems'), bar=el('div','countbar',''), choices=el('div','choices'), score=el('p','act-lead','');
-    var n=0, counted=0, round=0, right=0, locked=false;
-    body.appendChild(score); body.appendChild(box);
-    box.appendChild(items); box.appendChild(bar); box.appendChild(choices);
-
-    function newRound(){
-      locked=false; counted=0; round++;
-      var mx=(window.NOUR&&window.NOUR.level==='3-4')?5:9;
-      n=1+Math.floor(Math.random()*mx);
-      clear(items); clear(choices);
-      bar.textContent='';
-      score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
-      var icon = round%2 ? '#p-apple' : '#p-star';
-      for(var i=0;i<n;i++){
-        var b=el('button','numi','<svg><use href="'+icon+'"/></svg>'); b.type='button';
-        b.addEventListener('click',function(){
-          if(this.classList.contains('counted')) return;
-          this.classList.add('counted'); counted++;
-          bar.textContent=ar(counted);
-          tone('beep'); say(ar(counted));
-          if(counted===n) bar.textContent=ar(counted)+' — كده عدّيتهم كلهم، اختار الرقم';
-        });
-        items.appendChild(b);
-      }
-      var opts=[n];
-      var optN=(window.NOUR&&window.NOUR.level==='3-4')?3:4;
-      while(opts.length<optN){ var c=Math.max(1,Math.min(mx,n+Math.floor(Math.random()*7)-3)); if(opts.indexOf(c)<0) opts.push(c); }
-      opts.sort(function(){return Math.random()-.5;});
-      opts.forEach(function(v){
-        var b=el('button','act-btn',ar(v)); b.type='button';
-        b.addEventListener('click',function(){
-          if(locked) return;
-          if(v===n){
-            locked=true; b.classList.add('ok'); right++; addStar(1);
-            tone('ok'); say('برافو! '+ar(n)); sparkle(b);
-            score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
-            setTimeout(function(){
-              if(right>=5){ finish(); } else { newRound(); }
-            },850);
-          } else {
-            b.classList.add('no'); tone('bad');
-            setTimeout(function(){b.classList.remove('no');},500);
-          }
-        });
-        choices.appendChild(b);
-      });
-    }
-    function finish(){
-      clear(items); clear(choices);
-      bar.textContent='★ ★ ★';
-      score.textContent='خلصت الـ ٥ أسئلة كلهم صح. عايز تلعب تاني؟';
-      var again=el('button','act-pill','العبه تاني'); again.type='button';
-      again.addEventListener('click',function(){ round=0; right=0; clear(again); newRound(); });
-      body.appendChild(again);
-    }
-    newRound();
-  };
-
-  /* ---------- speech / listening ---------- */
-  var WORDS=[['تفاحة','#p-apple'],['شمس','#p-sun'],['سمكة','#p-fish'],['كرة','#p-ball'],['وردة','#p-flower'],['قمر','#p-moon'],['نجمة','#p-star'],['كتاب','#p-book']];
-  ACTS.speech=function(){
-    hintEl.textContent='اسمع الكلمة (أو اقراها) ودوس على الصورة الصح';
-    var prompt=el('div','wordprompt',''), pics=el('div','picbox'), listen=el('button','act-pill','اسمع الكلمة');
-    listen.type='button';
-    var lead=el('p','act-lead','اسمّع طفلك الكلمة، وهو يدوس على الصورة اللي تناسبها.');
-    body.appendChild(lead); body.appendChild(prompt); body.appendChild(listen); body.appendChild(pics);
-    var target=null;
-    function newRound(){
-      clear(pics);
-      var pool=WORDS.slice().sort(function(){return Math.random()-.5;}).slice(0,3);
-      target=pool[Math.floor(Math.random()*3)];
-      prompt.textContent=target[0];
-      pool.forEach(function(w){
-        var b=el('button','pic','<svg><use href="'+w[1]+'"/></svg><span>'+w[0]+'</span>'); b.type='button';
-        b.addEventListener('click',function(){
-          if(w[0]===target[0]){
-            b.classList.add('ok'); tone('ok'); say('صح! '+w[0]); sparkle(b); addStar(1);
-            setTimeout(newRound,900);
-          } else {
-            b.classList.add('no'); tone('bad');
-            setTimeout(function(){b.classList.remove('no');},500);
-          }
-        });
-        pics.appendChild(b);
-      });
-    }
-    listen.addEventListener('click',function(){ if(target) say(target[0]); });
-    newRound();
-  };
-
-  /* ---------- quran: listen first, then repeat ---------- */
-  var SURAHS=[
-    {id:'001',name:'الفاتحة',ayahs:[
-      'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ',
-      'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
-      'الرَّحْمَنِ الرَّحِيمِ',
-      'مَالِكِ يَوْمِ الدِّينِ',
-      'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
-      'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
-      'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ']},
-    {id:'108',name:'الكوثر',ayahs:[
-      'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',
-      'فَصَلِّ لِرَبِّكَ وَانْحَرْ',
-      'إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ']},
-    {id:'112',name:'الإخلاص',ayahs:[
-      'قُلْ هُوَ اللَّهُ أَحَدٌ',
-      'اللَّهُ الصَّمَدُ',
-      'لَمْ يَلِدْ وَلَمْ يُولَدْ',
-      'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ']},
-    {id:'113',name:'الفلق',ayahs:[
-      'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ',
-      'مِن شَرِّ مَا خَلَقَ',
-      'وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ',
-      'وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ',
-      'وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ']},
-    {id:'114',name:'الناس',ayahs:[
-      'قُلْ أَعُوذُ بِرَبِّ النَّاسِ',
-      'مَلِكِ النَّاسِ',
-      'إِلَهِ النَّاسِ',
-      'مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ',
-      'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ',
-      'مِنَ الْجِنَّةِ وَالنَّاسِ']}
-  ];
-
-  ACTS.quran=function(){
-    hintEl.textContent='اسمع الآية الأول، بعدها قولها بصوتك، وبعدين التالي';
-    var si=(window.NOUR&&window.NOUR.level==='3-4')?1:0, ai=0, auto=false, cdTimer=null, ended=false;
-    var audio=new Audio(); audio.preload='auto';
-
-    body.appendChild(el('p','act-lead','الطفل يسمع الآية الأول، وبعد كل آية وقفة يقول فيها هو الآية — زي التسميع في الفصل.'));
-
-    var pick=el('div','qpick');
-    var who=el('div','qwho','');
-    var verse=el('div','qv','');
-    var meta=el('div','qmeta','');
-    var ctrl=el('div','act-row');
-    var bListen=el('button','act-pill big','اسمع الآية');
-    var bNext=el('button','act-pill','التالي');
-    var bAuto=el('button','act-pill','تشغيل متواصل');
-
-    function stopAll(){
-      try{ audio.pause(); audio.currentTime=0; }catch(e){}
-      if(cdTimer){ clearInterval(cdTimer); cdTimer=null; }
-    }
-    ACTS._stop=stopAll;
-
-    function state(kind){
-      if(kind==='play'){
-        who.className='qwho';
-        who.innerHTML='<span class="av">ق</span><span class="lbl">بيتلو: الشيخ محمود خليل الحصري <span class="bars"><i></i><i></i><i></i><i></i></span></span>';
-        bListen.textContent='بيشتغل…';
-      } else if(kind==='repeat'){
-        who.className='qwho turn';
-        who.innerHTML='<span class="av">د</span><span class="lbl">دورك انت — قول الآية بصوت عالي</span>';
-        bListen.textContent='اسمع تاني';
-      } else {
-        who.className='qwho';
-        who.innerHTML='<span class="av">ق</span><span class="lbl">القارئ: الشيخ محمود خليل الحصري</span>';
-        bListen.textContent='اسمع الآية';
-      }
-    }
-    function metaText(extra){
-      var s=SURAHS[si];
-      meta.textContent='سورة '+s.name+' — آية '+ar(ai+1)+' من '+ar(s.ayahs.length)+(extra?(' · '+extra):'');
-    }
-    function setVerse(){
-      var s=SURAHS[si];
-      verse.textContent=s.ayahs[ai];
-      metaText('');
-      state('idle');
-      bNext.disabled=false;
-    }
-    function play(){
-      stopAll();
-      var s=SURAHS[si], url='audio/'+s.id+'-'+(ai+1)+'.mp3';
-      state('play'); metaText('');
-      audio.onended=function(){ toRepeat(); };
-      audio.onerror=function(){
-        say(s.ayahs[ai]);
-        setTimeout(toRepeat, Math.max(2200, s.ayahs[ai].length*110));
-      };
-      audio.src=url;
-      var p=audio.play();
-      if(p && p.catch){ p.catch(function(){ audio.onerror(); }); }
-    }
-    function toRepeat(){
-      state('repeat');
-      if(auto){
-        var left=6;
-        metaText('دورك… '+ar(left));
-        cdTimer=setInterval(function(){
-          left--;
-          if(left<=0){ clearInterval(cdTimer); cdTimer=null; goNext(); }
-          else metaText('دورك… '+ar(left));
-        },1000);
-      } else {
-        metaText('دورك… قولها وبعدين دوس «التالي»');
-      }
-    }
-    function goNext(){
-      var s=SURAHS[si];
-      if(ai < s.ayahs.length-1){ ai++; setVerse(); if(auto) play(); }
-      else {
-        stopAll();
-        if(si < SURAHS.length-1){ si++; ai=0; setVerse(); addStar(1); tone('ok'); sparkle(verse); }
-        else { state('idle'); metaText('خلصت السور الخمسة — ما شاء الله'); addStar(2); tone('ok'); sparkle(verse); }
-      }
-    }
-    function buildPick(){
-      clear(pick);
-      SURAHS.forEach(function(s,i){
-        var b=el('button','act-pill',s.name); b.type='button';
-        if(i===si) b.classList.add('on');
-        b.addEventListener('click',function(){
-          stopAll(); si=i; ai=0; buildPick(); setVerse();
-        });
-        pick.appendChild(b);
-      });
-    }
-
-    bListen.addEventListener('click',play);
-    bNext.addEventListener('click',function(){ stopAll(); goNext(); });
-    bAuto.addEventListener('click',function(){
-      auto=!auto;
-      bAuto.classList.toggle('on',auto);
-      bAuto.textContent = auto ? 'متواصل: شغال' : 'تشغيل متواصل';
-      if(auto && !audio.paused===false){} // no-op
-      if(auto && verse.textContent && (audio.paused||audio.ended)) play();
-      if(!auto && cdTimer){ clearInterval(cdTimer); cdTimer=null; metaText('دورك… قولها وبعدين دوس «التالي»'); }
-    });
-
-    body.appendChild(pick); body.appendChild(who); body.appendChild(verse); body.appendChild(meta); body.appendChild(ctrl);
-    ctrl.appendChild(bListen); ctrl.appendChild(bNext); ctrl.appendChild(bAuto);
-
-    /* record-and-listen: only when the browser allows the mic (https) */
-    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.isSecureContext){
-      var recBtn=el('button','act-pill','سجّل صوتك واسمع نفسك');
-      var back=el('button','act-pill','اسمع تسجيلك'); back.hidden=true;
-      var mr=null, chunks=[], recUrl=null, streamRef=null;
-      recBtn.type='button'; back.type='button';
-      recBtn.addEventListener('click',function(){
-        if(mr && mr.state==='recording'){ mr.stop(); return; }
-        navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
-          streamRef=st; chunks=[]; mr=new MediaRecorder(st);
-          mr.ondataavailable=function(e){ if(e.data && e.data.size) chunks.push(e.data); };
-          mr.onstop=function(){
-            streamRef.getTracks().forEach(function(t){ t.stop(); });
-            if(recUrl) URL.revokeObjectURL(recUrl);
-            recUrl=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));
-            back.hidden=false; recBtn.textContent='سجّل تاني';
-          };
-          mr.start(); recBtn.textContent='وقف التسجيل';
-        }).catch(function(){ recBtn.hidden=true; });
-      });
-      back.addEventListener('click',function(){ if(recUrl) new Audio(recUrl).play(); });
-      var rrow=el('div','act-row');
-      rrow.appendChild(recBtn); rrow.appendChild(back);
-      body.appendChild(rrow);
-    }
-
-    body.appendChild(el('p','qnote','المصحف المعلّم: الشيخ محمود خليل الحصري، والأطفال بيرددوا وراه آية آية. الطريقة في الحضانة تُعتمد من الإدارة.'));
-    buildPick(); setVerse();
-  };
-
-  /* ---------- games: memory ---------- */
-  ACTS.games=function(){
-    hintEl.textContent='اقلب كارتين وطابق الحيوانين المتشابهين';
-    var lead=el('p','act-lead','لعبة الذاكرة: كل حيوان ليه كارتين. دوّر وطابق.');
-    var grid=el('div','mem');
-    body.appendChild(lead); body.appendChild(grid);
-    var small=(window.NOUR&&window.NOUR.level==='3-4');
-    var ANIMALS=small?['#il-lion','#il-giraffe','#il-rabbit']:['#il-lion','#il-giraffe','#il-rabbit','#il-bear'];
-    var deck=[], open=[], matched=0, moves=0, busy=false;
-    function build(){
-      clear(grid); deck=[]; open=[]; matched=0; moves=0; busy=false;
-      var cards=[];
-      ANIMALS.forEach(function(a){ cards.push(a,a); });
-      cards.sort(function(){return Math.random()-.5;});
-      cards.forEach(function(a){
-        var b=el('button','mcard','<div class="inner"><div class="mface mback">؟</div><div class="mface mfront"><svg><use href="'+a+'"/></svg></div></div>');
-        b.type='button'; b.dataset.a=a;
-        b.addEventListener('click',function(){ flip(b); });
-        grid.appendChild(b); deck.push(b);
-      });
-    }
-    function flip(b){
-      if(busy || b.classList.contains('flip')) return;
-      b.classList.add('flip'); tone('beep'); open.push(b);
-      if(open.length===2){
-        moves++;
-        var a=open[0], c=open[1];
-        if(a.dataset.a===c.dataset.a){
-          a.classList.add('done'); c.classList.add('done');
-          tone('ok'); sparkle(c); addStar(1); matched++; open=[];
-          if(matched===ANIMALS.length){
-            hintEl.textContent='خلصت اللعبة في '+ar(moves)+' محاولة — العبها تاني وقت ما تحب';
-            lead.textContent='مبروك! لاقيت كل الأزواج.';
-            var again=el('button','act-pill','العبه تاني'); again.type='button';
-            again.addEventListener('click',function(){ again.remove(); lead.textContent='لعبة الذاكرة: كل حيوان ليه كارتين. دوّر وطابق.'; build(); });
-            body.appendChild(again);
-          }
-        } else {
-          busy=true; tone('bad');
-          setTimeout(function(){ a.classList.remove('flip'); c.classList.remove('flip'); open=[]; busy=false; },820);
-        }
-      }
-    }
-    build();
-  };
-
-  /* ---------- skills ---------- */
-  var SCENES=[
-    ['صاحبك وقع في الفصل وأيده وجعته. تعمل إيه؟',[['أساعده وأقوله متخفش',1],['أضحك عليه',0],['أسيبه وأمشي',0]],'اللي يساعد صاحبه يبقى صاحب حقيقي.'],
-    ['لقيت قلم في الفصل مش بتاعك. تعمل إيه؟',[['أدّيه للمعلمة',1],['آخده في شنطتي',0],['أرميه في الزبالة',0]],'الأمانة إنك ترجّع حاجة مش بتاعتك.'],
-    ['المعلمة بتتكلم وعايز تقول حاجة. تعمل إيه؟',[['أرفع إيدي وأستنى دوري',1],['أقاطعها بصوت عالي',0],['أتكلم مع صاحبي',0]],'الاستئذان والاستنى دورك احترام للناس اللي معاك.'],
-    ['حد قالك كلمة وحشة. تعمل إيه؟',[['أقول للمعلمة بهدوء',1],['أزعق وأضرب',0],['أسكت وأزعل لوحدي',0]],'لما تقول لحد كبير تثق فيه، بيساعدك تحلّها.'],
-    ['عايز تلعب بلعبة صاحبك. تعمل إيه؟',[['أستأذنه وأستنى دوري',1],['آخدها منه',0],['أعيّط لحد ما يديني',0]],'المشاركة والدور بيخلوا اللعب أحلى للكل.']
-  ];
-  ACTS.skills=function(){
-    hintEl.textContent='اقرا الموقف واختار التصرف الصح';
-    var scene=el('div','scene'), idx=0;
-    body.appendChild(scene);
-    function render(){
-      clear(scene);
-      var s=SCENES[idx%SCENES.length];
-      scene.appendChild(el('p','q',s[0]));
-      var opts=el('div','opts'), fb=el('div','fbline','');
-      s[1].forEach(function(o){
-        var b=el('button','act-btn','<span class="oi">'+(o[1]?'✓':'•')+'</span><span>'+o[0]+'</span>');
-        b.type='button';
-        b.addEventListener('click',function(){
-          if(b.dataset.done) return;
-          if(o[1]){
-            b.classList.add('ok'); b.dataset.done='1';
-            fb.className='fbline ok'; fb.textContent='برافو! '+s[2];
-            tone('ok'); say('برافو'); sparkle(b); addStar(1);
-            setTimeout(function(){
-              idx++; render();
-            },1500);
-          } else {
-            b.classList.add('no'); fb.className='fbline no'; fb.textContent='خلينا نفكر تاني… إيه اللي يخلي الكل مبسوط؟';
-            tone('bad');
-            setTimeout(function(){b.classList.remove('no');},600);
-          }
-        });
-        opts.appendChild(b);
-      });
-      scene.appendChild(opts); scene.appendChild(fb);
-    }
-    render();
-  };
-
-  /* ---------- wiring ---------- */
-  function openAct(card){
-    var key=card.getAttribute('data-act'); if(!ACTS[key]) return;
-    curKey=key; lastFocus=card;
-    titleEl.textContent=card.getAttribute('data-title')||'نشاط';
-    var g=card.querySelector('.glyph svg use');
-    if(g) glyphUse.setAttribute('href',g.getAttribute('href'));
-    clear(body); ACTS[key]();
-    ov.hidden=false;
-    document.body.style.overflow='hidden';
-    var x=ov.querySelector('.actov-x'); if(x) x.focus();
-    ov.querySelector('.actov-body').scrollTop=0;
-  }
-  function closeAct(){
-    ov.hidden=true; document.body.style.overflow='';
-    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
-    if(lastFocus) lastFocus.focus();
-  }
-  ov.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) closeAct(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !ov.hidden) closeAct(); });
-
-  var cards=document.querySelectorAll('.cards.big .card[data-act]');
-  cards.forEach(function(card){
-    card.setAttribute('role','button');
-    card.setAttribute('tabindex','0');
-    card.setAttribute('aria-label','افتح نشاط '+(card.getAttribute('data-title')||''));
-    card.addEventListener('click',function(e){
-      if(e.target.closest('a')) return;
-      openAct(card);
-    });
-    card.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openAct(card); }
-    });
-  });
-})();
-
-</script>
 <div class="actov" id="progOv" hidden>
   <div class="actov-bg" data-close></div>
   <div class="actov-panel" role="dialog" aria-modal="true" aria-label="تقدّمي ونجومي">
@@ -2606,8 +2255,10 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       try{ if(localStorage.getItem('nour-audio-ready')==='1' && dln) dln.textContent='الأصوات متخزنة — شغالة من غير إنترنت.'; }catch(e){}
       dl.addEventListener('click',function(){
         var urls=[]; SU.forEach(function(s){ for(var i=1;i<=s[1];i++) urls.push('audio/'+s[0]+'-'+i+'.mp3'); });
+        var VOICE=["e-a.mp3", "e-b.mp3", "e-c.mp3", "e-d.mp3", "e-e.mp3", "e-f.mp3", "e-g.mp3", "e-h.mp3", "e-i.mp3", "e-j.mp3", "e-k.mp3", "e-l.mp3", "e-m.mp3", "e-n.mp3", "e-o.mp3", "e-p.mp3", "e-q.mp3", "e-r.mp3", "e-s.mp3", "e-t.mp3", "e-u.mp3", "e-v.mp3", "e-w.mp3", "e-x.mp3", "e-y.mp3", "e-z.mp3", "great.mp3", "h-0-0.mp3", "h-0-1.mp3", "h-0-2.mp3", "h-0-3.mp3", "h-1-0.mp3", "h-1-1.mp3", "h-1-2.mp3", "h-1-3.mp3", "h-2-0.mp3", "h-2-1.mp3", "h-2-2.mp3", "h-2-3.mp3", "h-3-0.mp3", "h-3-1.mp3", "h-3-2.mp3", "h-3-3.mp3", "h-4-0.mp3", "h-4-1.mp3", "h-4-2.mp3", "h-4-3.mp3", "h-5-0.mp3", "h-5-1.mp3", "h-5-2.mp3", "h-5-3.mp3", "l1.mp3", "l10.mp3", "l11.mp3", "l12.mp3", "l13.mp3", "l14.mp3", "l15.mp3", "l16.mp3", "l17.mp3", "l18.mp3", "l19.mp3", "l2.mp3", "l20.mp3", "l21.mp3", "l22.mp3", "l23.mp3", "l24.mp3", "l25.mp3", "l26.mp3", "l27.mp3", "l28.mp3", "l3.mp3", "l4.mp3", "l5.mp3", "l6.mp3", "l7.mp3", "l8.mp3", "l9.mp3", "m1.mp3", "m2.mp3", "m3.mp3", "n1.mp3", "n10.mp3", "n2.mp3", "n3.mp3", "n4.mp3", "n5.mp3", "n6.mp3", "n7.mp3", "n8.mp3", "n9.mp3", "ok.mp3", "ok2.mp3", "q1.mp3", "q2.mp3", "q3.mp3", "try.mp3", "w1.mp3", "w2.mp3", "w3.mp3", "w4.mp3"];
+        VOICE.forEach(function(n){ urls.push('voice/'+n); });
         dl.disabled=true; var done=0;
-        caches.open('nour-audio-v1').then(function(c){
+        caches.open('nour-audio-v2').then(function(c){
           (function next(){
             if(done>=urls.length){
               dl.disabled=false; dl.textContent='الأصوات جاهزة ✓';

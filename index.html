@@ -812,6 +812,13 @@ html[data-theme="dark"] .ccard small{color:#e8f0ff}
 .ph-tile{font-family:'Cairo',sans-serif;font-size:34px;min-width:70px;min-height:70px;direction:ltr}
 .ph-tile.used2{border-color:#16A34A;background:#F0FDF4;color:#166534}
 .act-pill.ready{background:#FFC53D;color:#3a2500;border-color:#FFB300}
+
+.wtabs{display:flex;gap:8px;margin:10px 0 4px}
+.wtab{border:1px solid #E2EAF6;background:#fff;color:#172554;font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;border-radius:999px;padding:9px 18px;cursor:pointer}
+.wtab.on{background:#172554;color:#fff;border-color:#172554}
+.wfruit{width:52px;height:52px;display:block}
+html[data-theme="dark"] .wtab{background:#122036;color:#e8f0ff;border-color:#22304a}
+html[data-theme="dark"] .wtab.on{background:#3B6FE0;border-color:#3B6FE0}
 </style>
 </head>
 <body>
@@ -2402,68 +2409,97 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     ask();
   };
 
-  /* ---------- world (colors) ---------- */
+  /* ---------- world (colors + fruits) ---------- */
   ACTS.world=function(){
-    hintEl.textContent='دنيا حوالينا: الألوان — دوس تسمع الاسم';
-    var intro=el('p','act-lead','الألوان حوالينا في كل حاجة. دوس على أي لون تسمع اسمه.');
-    body.appendChild(intro);
-    var COLORS=[['أحمر','c1','#E23B3B'],['أزرق','c2','#2F6FE4'],['أصفر','c3','#F2C200'],['أخضر','c4','#2FA84F'],['أبيض','c5','#FFFFFF'],['أسود','c6','#1A1A1A']];
-    var grid=el('div','cgrid');
-    COLORS.forEach(function(C){
-      var b=el('button','ccard','<span class="cdot" style="background:'+C[2]+'"></span><small>'+C[0]+'</small>');
-      b.type='button'; b.setAttribute('aria-label',C[0]);
+    hintEl.textContent='دنيا حوالينا: الألوان والفواكه';
+    var lead=el('p','act-lead','اختار الألوان ولا الفواكه، دوس تسمع الاسم، وبعدها العب ٥ أسئلة.');
+    var tabs=el('div','wtabs');
+    var host=el('div','whost');
+    body.appendChild(lead); body.appendChild(tabs); body.appendChild(host);
+    var SETS={
+      colors:{label:'الألوان', prompt:'cq', q:'دوس على اللون: ', style:'dot', items:[
+        ['أحمر','c1','#E23B3B'],['أزرق','c2','#2F6FE4'],['أصفر','c3','#F2C200'],
+        ['أخضر','c4','#2FA84F'],['أبيض','c5','#FFFFFF'],['أسود','c6','#1A1A1A']]},
+      fruits:{label:'الفواكه', prompt:'fq', q:'دوس على: ', style:'img', items:[
+        ['تفاحة','f1','1f34e'],['موزة','f2','1f34c'],['برتقالة','f3','1f34a'],
+        ['عنب','f4','1f347'],['فراولة','f5','1f353'],['بطيخ','f6','1f349']]}
+    };
+    var active='colors';
+    ['colors','fruits'].forEach(function(k){
+      var b=el('button','wtab',SETS[k].label); b.type='button'; b.dataset.k=k;
       b.addEventListener('click',function(){
-        grid.querySelectorAll('.ccard.on').forEach(function(x){ x.classList.remove('on'); });
-        b.classList.add('on'); tone('ok'); voice(C[1]); sparkle(b);
-        if(!b.dataset.done){ b.dataset.done='1'; addStar(1); }
+        if(active===k) return;
+        active=k;
+        tabs.querySelectorAll('.wtab').forEach(function(x){ x.classList.toggle('on', x.dataset.k===k); });
+        render(k);
       });
-      grid.appendChild(b);
+      tabs.appendChild(b);
     });
-    body.appendChild(grid);
-    var play=el('button','act-pill','العب: ٥ أسئلة ألوان'); play.type='button';
-    body.appendChild(play);
-    play.addEventListener('click',function(){
-      if(play.parentNode) play.parentNode.removeChild(play);
-      if(intro.parentNode) intro.parentNode.removeChild(intro);
-      if(grid.parentNode) grid.parentNode.removeChild(grid);
-      var g=el('div','astage2'), lead=el('p','act-lead','');
-      body.appendChild(lead); body.appendChild(g);
-      var round=0, right=0, locked=false, cur=null;
-      function ask(){
-        if(right>=5){
-          clear(g);
-          g.appendChild(el('p','q','★ ★ ★ عرفت الألوان كلها. برافو!'));
-          var again=el('button','act-pill','العبه تاني'); again.type='button';
-          again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
-          g.appendChild(again); return;
-        }
-        round++; locked=false; clear(g);
-        lead.textContent='سؤال '+ar(round)+' من ٥ — نجومك: '+ar(right);
-        var pool=COLORS.slice().sort(function(){ return Math.random()-0.5; });
-        cur=pool[0];
-        var opts=pool.slice(0,3).sort(function(){ return Math.random()-0.5; });
-        g.appendChild(el('div','aqname','دوس على اللون: '+cur[0]));
-        var hear=el('button','act-pill','اسمع تاني'); hear.type='button';
-        hear.addEventListener('click',function(){ voice('cq'); setTimeout(function(){ voice(cur[1]); },1100); });
-        g.appendChild(hear);
-        var row=el('div','mrow');
-        opts.forEach(function(O){
-          var b=el('button','shapebtn wide copt','<span class="cdot big" style="background:'+O[2]+'"></span>');
-          b.type='button'; b.setAttribute('aria-label',O[0]);
-          b.addEventListener('click',function(){
-            if(locked) return;
-            if(O[0]===cur[0]){
-              locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
-              setTimeout(ask,1000);
-            } else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){ b.classList.remove('no'); },500); }
-          });
-          row.appendChild(b);
+    function face(S,it){
+      return S.style==='dot' ? '<span class="cdot" style="background:'+it[2]+'"></span>'
+                             : '<img class="wfruit" src="img/animals/'+it[2]+'.svg" alt="">';
+    }
+    function render(key){
+      var S=SETS[key]; clear(host);
+      lead.textContent='دوس على أي '+(key==='colors'?'لون':'فاكهة')+' تسمع اسمها.';
+      var grid=el('div','cgrid');
+      S.items.forEach(function(it){
+        var b=el('button','ccard',face(S,it)+'<small>'+it[0]+'</small>');
+        b.type='button'; b.setAttribute('aria-label',it[0]);
+        b.addEventListener('click',function(){
+          grid.querySelectorAll('.ccard.on').forEach(function(x){ x.classList.remove('on'); });
+          b.classList.add('on'); tone('ok'); voice(it[1]); sparkle(b);
+          if(!b.dataset.done){ b.dataset.done='1'; addStar(1); }
         });
-        g.appendChild(row);
-        setTimeout(function(){ voice('cq'); setTimeout(function(){ voice(cur[1]); },1100); },300);
-      }
-      ask();
-    });
+        grid.appendChild(b);
+      });
+      host.appendChild(grid);
+      var play=el('button','act-pill','العب: ٥ أسئلة'); play.type='button';
+      host.appendChild(play);
+      play.addEventListener('click',function(){
+        if(play.parentNode) play.parentNode.removeChild(play);
+        if(grid.parentNode) grid.parentNode.removeChild(grid);
+        var g=el('div','astage2');
+        host.appendChild(g);
+        var round=0, right=0, locked=false, cur=null;
+        function ask(){
+          if(right>=5){
+            clear(g);
+            g.appendChild(el('p','q','★ ★ ★ برافو! خلصت '+S.label+'.'));
+            var again=el('button','act-pill','العبه تاني'); again.type='button';
+            again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
+            g.appendChild(again); return;
+          }
+          round++; locked=false; clear(g);
+          lead.textContent='سؤال '+ar(round)+' من ٥ — نجومك: '+ar(right);
+          var pool=S.items.slice().sort(function(){ return Math.random()-0.5; });
+          cur=pool[0];
+          var opts=pool.slice(0,3).sort(function(){ return Math.random()-0.5; });
+          g.appendChild(el('div','aqname',S.q+cur[0]));
+          var hear=el('button','act-pill','اسمع تاني'); hear.type='button';
+          hear.addEventListener('click',function(){ voice(S.prompt); setTimeout(function(){ voice(cur[1]); },1100); });
+          g.appendChild(hear);
+          var row=el('div','mrow');
+          opts.forEach(function(O){
+            var b=el('button','shapebtn wide copt',face(S,O)); b.type='button';
+            b.setAttribute('aria-label',O[0]);
+            b.addEventListener('click',function(){
+              if(locked) return;
+              if(O[0]===cur[0]){
+                locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+                setTimeout(ask,1000);
+              } else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){ b.classList.remove('no'); },500); }
+            });
+            row.appendChild(b);
+          });
+          g.appendChild(row);
+          setTimeout(function(){ voice(S.prompt); setTimeout(function(){ voice(cur[1]); },1100); },300);
+        }
+        ask();
+      });
+    }
+    tabs.querySelector('.wtab').classList.add('on');
+    render('colors');
   };
 
   /* ---------- phonics ---------- */

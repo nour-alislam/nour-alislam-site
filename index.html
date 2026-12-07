@@ -1200,9 +1200,80 @@ html[data-theme="dark"] .actov-body .lstage{background:linear-gradient(160deg,#1
 .actov-foot{background:#fbfdff;border-top-color:#e6f1fb;color:#7a90a6}
 .actov-top{background:rgba(255,255,255,.95);border-bottom:1px solid #e6f1fb}
 html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31 60%,#0b1727)}
+
+/* ---- first-visit welcome + kid name ---- */
+.kid-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.greet h1.has-name .h-emj{display:none}
+.greet h1 #kidName{white-space:nowrap}
+.kid-dream{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #ffe2a8;color:#a9730a;
+  font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 12px;line-height:1.5;
+  box-shadow:0 8px 16px -12px rgba(15,74,124,.6)}
+.kid-dream[hidden]{display:none}
+.kid-dream svg{width:15px;height:15px;flex:0 0 auto}
+.kid-edit{border:0;background:transparent;color:#2b6ea8;font-family:'Cairo','Tajawal';font-weight:700;font-size:11.5px;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 2px;line-height:1.5}
+.wlc{position:fixed;inset:0;z-index:9000;display:none;place-items:center;padding:16px;
+  background:rgba(9,32,54,.55)}
+.wlc.on{display:grid}
+.wlc-card{width:100%;max-width:400px;max-height:92vh;overflow:auto;background:linear-gradient(160deg,#ffffff,#eaf6ff 72%);
+  border:1px solid #d6ecfb;border-radius:28px;padding:20px 18px 16px;box-shadow:0 30px 70px -30px rgba(9,32,54,.75);
+  font-family:'Cairo','Tajawal',sans-serif;text-align:center}
+.wlc-logo{width:62px;height:62px;border-radius:50%;border:3px solid #fff;margin:0 auto 8px;
+  box-shadow:0 14px 28px -18px rgba(15,74,124,.9);object-fit:cover}
+.wlc-card h2{color:#0f3f6b;font-size:20px;font-weight:900;line-height:1.35;margin:0 0 2px;letter-spacing:0}
+.wlc-card .wlc-sub{color:#5a7a95;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.wlc-q{display:block;text-align:right;color:#0f3f6b;font-size:15px;font-weight:900;margin:12px 0 7px;letter-spacing:0}
+.wlc-input{width:100%;border:2px solid #d6ecfb;background:#fff;border-radius:16px;padding:11px 14px;
+  font-family:'Cairo','Tajawal';font-size:19px;font-weight:800;color:#172554;text-align:right;outline:none;line-height:1.6}
+.wlc-input:focus{border-color:#7cc0ef;box-shadow:0 0 0 4px #e5f4ff}
+.wlc-input::placeholder{font-size:13.5px;font-weight:600;color:#9fb3c6}
+.wlc-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wlc-chip{display:flex;align-items:center;justify-content:center;min-height:46px;border:2px solid #dbeaf7;background:#fff;
+  border-radius:14px;font-family:'Cairo','Tajawal';font-size:15px;font-weight:800;color:#17527d;cursor:pointer;padding:6px 8px;line-height:1.4}
+.wlc-chip.wide{grid-column:1/-1}
+.wlc-chip.on{background:#0f4a7c;border-color:#0f4a7c;color:#fff;box-shadow:0 12px 24px -16px rgba(15,74,124,.95)}
+.wlc-actions{display:flex;gap:8px;margin-top:16px;align-items:center}
+.wlc-go{flex:1;border:0;cursor:pointer;font-family:'Cairo','Tajawal';font-size:17px;font-weight:900;color:#412500;
+  background:linear-gradient(120deg,#ffd766,#f7a916);border-radius:999px;padding:13px 16px;
+  box-shadow:0 16px 30px -18px rgba(242,167,27,.95)}
+.wlc-skip{border:0;background:transparent;color:#5a7a95;font-family:'Cairo','Tajawal';font-size:13px;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 8px}
+html[data-theme="dark"] .wlc-card{background:linear-gradient(160deg,#122a44,#0d2136);border-color:#22405c}
+html[data-theme="dark"] .wlc-card h2,html[data-theme="dark"] .wlc-q{color:#e8f2ff}
+html[data-theme="dark"] .wlc-input{background:#0f2438;border-color:#26455f;color:#e8f2ff}
+html[data-theme="dark"] .wlc-chip{background:#12293f;border-color:#26455f;color:#d6e7f7}
+html[data-theme="dark"] .wlc-chip.on{background:#1f6ea8;border-color:#1f6ea8;color:#fff}
+html[data-theme="dark"] .kid-dream{background:#12293f;border-color:#3b4a2a;color:#ffd98a}
+html[data-theme="dark"] .kid-edit{color:#8fc4ee}
 </style>
 </head>
 <body>
+<div class="wlc" id="wlc" role="dialog" aria-modal="true" aria-labelledby="wlcTitle">
+  <div class="wlc-card">
+    <img class="wlc-logo" src="img/logo-mark.png" alt="لوجو حضانة نور الإسلام الخاصة">
+    <h2 id="wlcTitle">أهلاً بيك في نور الإسلام</h2>
+    <p class="wlc-sub">اكتب اسمك وقول لنا نفسك تبقى إيه</p>
+    <label class="wlc-q" for="wlcName">اسمك إيه؟</label>
+    <input class="wlc-input" id="wlcName" type="text" inputmode="text" autocomplete="off" maxlength="18" placeholder="اكتب اسمك هنا">
+    <span class="wlc-q">عايز تبقى إيه لما تكبر؟</span>
+    <div class="wlc-chips" id="wlcChips">
+      <button class="wlc-chip" type="button" data-dream="دكتور">دكتور</button>
+      <button class="wlc-chip" type="button" data-dream="ظابط">ظابط</button>
+      <button class="wlc-chip" type="button" data-dream="طيار">طيار</button>
+      <button class="wlc-chip" type="button" data-dream="مهندس">مهندس</button>
+      <button class="wlc-chip" type="button" data-dream="مدرس">مدرس</button>
+      <button class="wlc-chip" type="button" data-dream="رائد فضاء">رائد فضاء</button>
+      <button class="wlc-chip wide" type="button" data-dream="لاعب كورة">لاعب كورة</button>
+    </div>
+    <label class="wlc-q" for="wlcOther">أو اكتب حاجة تانية</label>
+    <input class="wlc-input" id="wlcOther" type="text" inputmode="text" autocomplete="off" maxlength="24" placeholder="مثلاً: حاجة تانية خالص">
+    <div class="wlc-actions">
+      <button class="wlc-go" id="wlcGo" type="button">يلا نلعب</button>
+      <button class="wlc-skip" id="wlcSkip" type="button">بعدين</button>
+    </div>
+  </div>
+</div>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5 8.5 8.5 0 1 0 20.5 14.6Z"/></symbol>
@@ -1244,8 +1315,12 @@ html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31
     <section class="greet">
       <div>
         <span class="greet-kicker">حضانة نور الإسلام الخاصة · منطي</span>
-        <h1>أهلاً يا بطل! <svg class="h-emj" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#ffc629"/><g stroke="#ffb300" stroke-width="2" stroke-linecap="round"><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.5 5.5 7.2 7.2M16.8 16.8l1.7 1.7M18.5 5.5 16.8 7.2M7.2 16.8l-1.7 1.7"/></g></svg></h1>
+        <h1>أهلاً يا <span id="kidName">بطل</span>! <svg class="h-emj" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#ffc629"/><g stroke="#ffb300" stroke-width="2" stroke-linecap="round"><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.5 5.5 7.2 7.2M16.8 16.8l1.7 1.7M18.5 5.5 16.8 7.2M7.2 16.8l-1.7 1.7"/></g></svg></h1>
         <p>اختار نشاط وابدأ اللعب والتعلّم</p>
+        <div class="kid-line" id="kidLine">
+          <span class="kid-dream" id="kidDreamBadge" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#e8a000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.6 13.6 7.2 22l4.8-2.6L16.8 22l-1.4-8.4"/></svg><span id="kidDream">—</span></span>
+          <button class="kid-edit" id="kidEdit" type="button">غيّر اسمك</button>
+        </div>
       </div>
       <img class="greet-art" src="img/logo-mark.png" alt="لوجو حضانة نور الإسلام الخاصة">
     </section>
@@ -3923,6 +3998,72 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     tabs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-tab')===cur); });
   },{passive:true});
 
+})();
+</script>
+
+<script>
+(function(){
+  var NK='nour-kid-name', DK='nour-kid-dream', SK='nour-welcome-seen';
+  function get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  var nameEl=document.getElementById('kidName');
+  var badge=document.getElementById('kidDreamBadge');
+  var dreamEl=document.getElementById('kidDream');
+  var editBtn=document.getElementById('kidEdit');
+  var wlc=document.getElementById('wlc');
+  var nameIn=document.getElementById('wlcName');
+  var otherIn=document.getElementById('wlcOther');
+  var goBtn=document.getElementById('wlcGo');
+  var skipBtn=document.getElementById('wlcSkip');
+  var chips=[].slice.call(document.querySelectorAll('.wlc-chip'));
+  var picked='';
+  if(!nameEl||!wlc||!nameIn) return;
+
+  function paint(){
+    var n=get(NK), d=get(DK);
+    nameEl.textContent = n || 'بطل';
+    var h1=nameEl.parentNode; if(h1&&h1.classList) h1.classList.toggle('has-name', !!n);
+    if(d){ dreamEl.textContent='هتبقى '+d; badge.hidden=false; } else { badge.hidden=true; }
+    editBtn.textContent = n ? 'غيّر اسمك' : 'اكتب اسمك';
+  }
+  function isChip(v){ return chips.some(function(c){ return c.getAttribute('data-dream')===v; }); }
+  function open(){
+    var n=get(NK), d=get(DK);
+    nameIn.value=n; otherIn.value=''; picked='';
+    chips.forEach(function(c){ c.classList.toggle('on', !!d && c.getAttribute('data-dream')===d); });
+    if(d && !isChip(d)){ otherIn.value=d; }
+    wlc.classList.add('on');
+    setTimeout(function(){ try{ nameIn.focus({preventScroll:true}); }catch(e){} },160);
+  }
+  function close(){ wlc.classList.remove('on'); }
+  function save(){
+    var n=(nameIn.value||'').replace(/\s+/g,' ').trim().slice(0,14);
+    var d=(picked || otherIn.value || '').replace(/\s+/g,' ').trim().slice(0,24);
+    set(NK, n);
+    set(DK, d);
+    set(SK,'1');
+    paint(); close();
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var v=c.getAttribute('data-dream');
+      var wasOn=c.classList.contains('on');
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      if(wasOn){ picked=''; }
+      else { c.classList.add('on'); picked=v; otherIn.value=''; }
+    });
+  });
+  otherIn.addEventListener('input',function(){
+    if(otherIn.value.trim()){ picked=''; chips.forEach(function(x){ x.classList.remove('on'); }); }
+  });
+  nameIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); otherIn.focus(); } });
+  otherIn.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); save(); } });
+  goBtn.addEventListener('click',save);
+  skipBtn.addEventListener('click',function(){ set(SK,'1'); close(); });
+  editBtn.addEventListener('click',open);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && wlc.classList.contains('on')) close(); });
+  paint();
+  if(!get(SK)) setTimeout(open,700);
 })();
 </script>
 </body>

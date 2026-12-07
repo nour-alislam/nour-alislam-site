@@ -781,6 +781,19 @@ html[data-theme="dark"] .astage{background:#101a2b;border-color:#22304a}
 .msyl.sm{font-family:'Tajawal',sans-serif;font-size:32px;font-weight:800;color:#172554}
 html[data-theme="dark"] .mcard{background:#122036;border-color:#22304a}
 html[data-theme="dark"] .mcard .msyl,html[data-theme="dark"] .mwbig,html[data-theme="dark"] .msyl.sm{color:#e8f0ff}
+
+.wimg img{width:96px;height:96px;display:block}
+.wslots{display:flex;gap:8px;direction:rtl;margin:4px 0}
+.wslot{min-width:52px;height:58px;border:2px dashed #C9D6E8;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Tajawal',sans-serif;font-size:32px;font-weight:800;color:#172554;background:#fff}
+.wslot.filled{border-style:solid;border-color:#16A34A;background:#F0FDF4}
+.wtiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;direction:rtl}
+.wtile{min-width:64px;min-height:64px;border:2px solid #E2EAF6;background:#fff;border-radius:16px;font-family:'Tajawal',sans-serif;font-size:32px;font-weight:800;color:#172554;cursor:pointer;padding:6px 12px;transition:transform .15s,box-shadow .2s}
+.wtile:hover{transform:translateY(-3px);box-shadow:0 14px 22px -20px #172554}
+.wtile.used{opacity:.35;pointer-events:none}
+.wtile.no{border-color:#EF4444;background:#FEF2F2;animation:wshake .3s}
+@keyframes wshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+html[data-theme="dark"] .wslot,html[data-theme="dark"] .wtile{background:#122036;border-color:#22304a;color:#e8f0ff}
+html[data-theme="dark"] .wslot.filled{background:#0f2a1c;border-color:#16A34A}
 </style>
 </head>
 <body>
@@ -909,6 +922,13 @@ html[data-theme="dark"] .mcard .msyl,html[data-theme="dark"] .mwbig,html[data-th
           <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy" style="object-position:50% 58%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
           <h3>المد: ألف وواو وياء</h3>
           <p>بَا / بِي / بُو — نمدّ الصوت بالحرف، وبعدها ٥ أسئلة: شكل المد وحرف المد في الكلمة.</p>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
+        </div>
+        <div class="card cream" data-act="words" data-title="تركيب الكلمات">
+          <span class="live-badge"><i></i>تفاعلي</span>
+          <div class="cardart"><img src="img/art-3.jpg" alt="" loading="lazy" style="object-position:50% 55%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
+          <h3>ركّب الكلمة</h3>
+          <p>صورة + كلمة مسموعة، والطفل يركّب حروفها بالترتيب: بَاب، قَلَم، وَلَد، قَمَر — ٥ جولات ونجوم.</p>
           <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
         </div>
         <div class="card sky" data-act="numbers" data-title="الأرقام والحساب">
@@ -2284,6 +2304,69 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       }
       ask();
     });
+  };
+
+  /* ---------- words (3-letter building) ---------- */
+  ACTS.words=function(){
+    hintEl.textContent='ركّب الكلمة: دوس على الحروف بالترتيب الصح';
+    var lead=el('p','act-lead','شوف الصورة، اسمع الكلمة، وركّبها حرف حرف.');
+    body.appendChild(lead);
+    var WORDS=[
+      {w:'بَاب', img:'1f6aa', tiles:['بَ','ا','ب'], snd:['s-b','s-a','s-b'], au:'ww1'},
+      {w:'قَلَم', img:'270f', tiles:['قَ','لَ','مَ'], snd:['s-q','s-l','s-m'], au:'ww2'},
+      {w:'وَلَد', img:'1f466', tiles:['وَ','لَ','دَ'], snd:['s-w','s-l','s-d'], au:'ww3'},
+      {w:'قَمَر', img:'1f319', tiles:['قَ','مَ','رَ'], snd:['s-q','s-m','s-r'], au:'ww4'}
+    ];
+    var round=0, right=0, locked=false, cur=null, pos=0;
+    var stage=el('div','astage2');
+    body.appendChild(stage);
+    function ask(){
+      if(right>=5){
+        clear(stage);
+        stage.appendChild(el('p','q','★ ★ ★ ركّبت ٥ كلمات لوحدك. عاش يا بطل!'));
+        var again=el('button','act-pill','العبه تاني'); again.type='button';
+        again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
+        stage.appendChild(again); return;
+      }
+      round++; locked=false; pos=0; clear(stage);
+      lead.textContent='كلمة '+ar(round)+' من ٥ — نجومك: '+ar(right);
+      cur=WORDS[(round-1)%WORDS.length];
+      stage.appendChild(el('div','wimg','<img src="img/animals/'+cur.img+'.svg" alt="">'));
+      var hear=el('button','act-pill','اسمع الكلمة'); hear.type='button';
+      hear.addEventListener('click',function(){ voice(cur.au); });
+      stage.appendChild(hear);
+      var slots=el('div','wslots');
+      cur.tiles.forEach(function(t,i){ slots.appendChild(el('span','wslot','')); });
+      stage.appendChild(slots);
+      var tiles=el('div','wtiles');
+      var order=cur.tiles.map(function(t,i){ return i; }).sort(function(){ return Math.random()-0.5; });
+      order.forEach(function(idx){
+        var b=el('button','wtile',cur.tiles[idx]); b.type='button';
+        b.addEventListener('click',function(){
+          if(locked) return;
+          if(idx===pos){
+            b.classList.add('used'); b.disabled=true;
+            voice(cur.snd[idx]); tone('ok');
+            var s=slots.children[pos]; s.textContent=cur.tiles[idx]; s.classList.add('filled');
+            pos++;
+            if(pos===cur.tiles.length){
+              locked=true; right++; addStar(1);
+              setTimeout(function(){ voice(cur.au); },500);
+              setTimeout(function(){ voice('wgood'); tone('ok'); },1500);
+              sparkle(slots); celebrate(slots);
+              setTimeout(ask,2600);
+            }
+          } else {
+            b.classList.add('no'); tone('bad'); voice('try');
+            setTimeout(function(){ b.classList.remove('no'); },500);
+          }
+        });
+        tiles.appendChild(b);
+      });
+      stage.appendChild(tiles);
+      setTimeout(function(){ voice('wq'); setTimeout(function(){ voice(cur.au); },1200); },250);
+    }
+    ask();
   };
 
   /* ---------- wiring ---------- */

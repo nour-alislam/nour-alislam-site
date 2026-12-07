@@ -2125,7 +2125,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     body.appendChild(intro);
     var grid=el('div','agrid');
     var stage=el('div','astage');
-    stage.innerHTML='<span class="aemo">🐾</span><span class="aname">دوس على حيوان</span><span class="ahab">—</span>';
+    stage.innerHTML='<span class="aemo"><img src="img/animals/1f43e.svg" alt=""></span><span class="aname">دوس على حيوان</span><span class="ahab">—</span>';
     ANIMALS.forEach(function(A){
       var b=el('button','acard','<span class="aemo"><img src="'+A[2]+'" alt=""></span><span class="aname">'+A[1]+'</span>');
       b.type='button'; b.setAttribute('aria-label',A[1]);

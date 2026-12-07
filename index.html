@@ -2287,7 +2287,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           if(locked) return;
           if(v===n){
             locked=true; b.classList.add('ok'); right++; addStar(1);
-            tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+            tone('ok'); voice('ok'); sparkle(b); celebrate(box);
             score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
             setTimeout(function(){
               if(right>=5){ finish(); } else { newRound(); }
@@ -2408,7 +2408,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           if(locked) return;
           if(v===n){
             locked=true; b.classList.add('ok'); right++; addStar(1);
-            tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+            tone('ok'); voice('ok'); sparkle(b); celebrate(box);
             score.textContent='سؤال '+ar(round)+' من ٥ — نقاطك: '+ar(right);
             setTimeout(function(){
               if(right>=5){ finish(); } else { newRound(); }
@@ -3405,7 +3405,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         b.type='button'; b.setAttribute('aria-label',it[0]);
         b.addEventListener('click',function(){
           grid.querySelectorAll('.ccard.on').forEach(function(x){ x.classList.remove('on'); });
-          b.classList.add('on'); tone('ok'); voice(it[1]); sparkle(b);
+          b.classList.add('on'); tone('ok'); voice(it[1]); sparkle(b); celebrate(host);
           if(!b.dataset.done){ b.dataset.done='1'; addStar(1); }
         });
         grid.appendChild(b);

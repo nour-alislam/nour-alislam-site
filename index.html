@@ -820,6 +820,94 @@ html[data-theme="dark"] .ccard small{color:#e8f0ff}
 html[data-theme="dark"] .wtab{background:#122036;color:#e8f0ff;border-color:#22304a}
 html[data-theme="dark"] .wtab.on{background:#3B6FE0;border-color:#3B6FE0}
 
+
+/* ================= v3: brighter colours + rest of the page ================= */
+:root{
+  --sun-t:#ffe9b8; --rose-t:#ffd9e0; --sky-t:#d6e8ff; --mint-t:#d3f2d9; --lilac-t:#e6ddff;
+  --sun-v:#ffb02e; --rose-v:#ff7f9c; --sky-v:#4aa3ff; --mint-v:#43c96b; --lilac-v:#8f7bff;
+}
+body{
+  background:
+    radial-gradient(760px 380px at 12% -6%, #fff9e6 0%, rgba(255,255,255,0) 62%),
+    radial-gradient(700px 340px at 92% 4%, #ffe9f2 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,#cdeaff 0%,#e4f4ff 22%,#fff4e0 54%,#e6fbe9 100%);
+}
+.greet{background:linear-gradient(135deg,#fffdf7 0%,#ffeec9 100%);border:2px solid #ffe1a3}
+.goalcard{border:2px solid #eaf3ff;background:#fff}
+.visit-strip{background:linear-gradient(120deg,#fff6e0,#ffe9f2);border:2px solid #ffdca8}
+
+/* header: a bit more colour */
+header.site .bar{background:#fff;border:2px solid #eef5ff}
+.star-pill{background:linear-gradient(120deg,#fff3c4,#ffe08a);border:2px solid #ffcf5c;color:#8a5a00}
+header.site .brand .logo-mark{background:linear-gradient(135deg,#e9f4ff,#ffeecb)}
+
+/* section heads: coloured accent bar */
+.sec-head h2{position:relative;display:inline-block}
+.sec-head h2:after{content:"";position:absolute;inset-inline-start:0;bottom:-4px;height:7px;width:64%;border-radius:6px;
+  background:linear-gradient(90deg,#ffd166,#ff9db4 55%,#8fd6ff);opacity:.9}
+
+/* path tiles: brighter */
+.cards.big .card{border:2px solid #fff}
+.cards.big .card.rose{background:linear-gradient(160deg,#ffe3e9,#ffd0dc)}
+.cards.big .card.cream{background:linear-gradient(160deg,#fff2cf,#ffe4a8)}
+.cards.big .card.sky{background:linear-gradient(160deg,#e2efff,#cfe4ff)}
+.cards.big .card.mint{background:linear-gradient(160deg,#e2f9e6,#cdf1d5)}
+.pcard{background:#fff;border:2px solid rgba(255,255,255,.9);color:#8a5a00}
+
+/* letters grid: high contrast */
+.lgrid button{background:#fff;border:2px solid #dbe8fb;color:#16224a;font-weight:800;
+  box-shadow:0 5px 0 #dbe8fb;border-radius:16px}
+.lgrid button:hover{border-color:#b9d4f7}
+.lgrid button.on{background:linear-gradient(150deg,#ffd766,#ff9f1a);border-color:#ffbe3d;color:#3a1d00;box-shadow:0 5px 0 #e08c00}
+.lstage{padding:14px;border:2px solid #fff;background:linear-gradient(160deg,#fffdf7,#fff6e6)}
+.lstage .big-l{font-size:56px}
+.lstage .word{font-size:24px}
+.actov-body .act-lead{background:#fff;border:2px solid #eaf3ff;border-radius:16px;padding:8px 12px;display:inline-block}
+
+/* generic cards / facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+.fact{background:#fff;border:2px solid #eef5ff;border-radius:20px;padding:12px 14px;box-shadow:var(--pill-sh)}
+.fact small{display:block;font-size:11.5px;color:#8a94a6;font-weight:700;margin-bottom:2px}
+.fact strong{font-size:13.5px;color:#1f2a5e;font-weight:800;line-height:1.45}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+.cards3{grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 .card{background:#fff;border:2px solid #eef5ff;border-radius:22px;padding:16px;box-shadow:var(--pill-sh)}
+.cards3 .card .icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;margin-bottom:8px;
+  background:linear-gradient(135deg,#e6f1ff,#ffe9c9);color:#2f4bb0}
+.cards3 .card h3{font-size:15px;font-weight:800;color:#1f2a5e;margin:0 0 4px}
+.cards3 .card p{font-size:12.5px;color:#5d6678}
+@media(max-width:760px){.cards3{grid-template-columns:1fr}}
+
+/* shifts */
+.shifts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shift{background:linear-gradient(150deg,#e7f2ff,#d6e8ff);border:2px solid #fff;border-radius:22px;padding:14px 16px;box-shadow:var(--pill-sh)}
+.shift .time{display:inline-block;font-weight:800;color:#1f2a5e;background:#fff;border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:6px}
+@media(max-width:760px){.shifts{grid-template-columns:1fr}}
+
+/* curriculum */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stage-card{background:#fff;border:2px solid #eef5ff;border-radius:24px;padding:16px;box-shadow:var(--pill-sh)}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.age-chip{background:linear-gradient(135deg,#ffe9b8,#ffd166);color:#7a4a00;font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 12px}
+.need{background:#fff3d6;border:1px solid #ffdf9e;color:#a9730a;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
+.stage-block{margin-top:10px}
+.stage-block h4{font-size:13.5px;font-weight:800;color:#2f4bb0;margin:0 0 4px}
+.mini{margin:0;padding-inline-start:16px}
+.mini li{font-size:12.5px;color:#5d6678;line-height:1.7}
+@media(max-width:900px){.stages{grid-template-columns:1fr}}
+
+/* activities + gallery + reviews + contact */
+#activities .card{background:#fff;border:2px solid #eef5ff;border-radius:22px;box-shadow:var(--pill-sh)}
+#gallery .pic,#gallery .picbox{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:var(--pill-sh)}
+#reviews .review{background:#fff;border:2px solid #eef5ff;border-radius:22px;box-shadow:var(--pill-sh)}
+#contact .panel,#contact .form{border-radius:24px;border:2px solid #eef5ff;background:#fff;box-shadow:var(--pill-sh)}
+.btn-primary{background:linear-gradient(120deg,#ffd766,#ffab1f)}
+.btn-outline{border:2px solid #e6efff}
+/* section rhythm */
+#day,#curriculum,#activities,#gallery,#reviews,#contact{padding-top:38px}
+@media(max-width:760px){#day,#curriculum,#activities,#gallery,#reviews,#contact{padding-top:30px}}
+
 /* ================= v2 app shell (نمط شاطر) ================= */
 :root{
   --sky-a:#d9efff; --sky-b:#eef8ff; --sky-c:#fff8ec; --sky-d:#e9f8ee;
@@ -955,6 +1043,14 @@ header.site nav.main{display:none}
 .cards.big .card h3{margin-top:1px}
 #learn .sec-head{text-align:start;margin-inline:0;padding-inline:4px}
 
+
+/* keep v2 shell rules on top of v3 colours */
+.greet{align-items:flex-start;gap:14px}
+.greet>div{flex:1;min-width:0}
+.greet h1{font-size:clamp(22px,6.4vw,28px)}
+.greet-art{width:84px;height:84px;border-radius:22px}
+#learn .sec-head{text-align:start;margin-inline:0;padding-inline:4px}
+
 /* confetti */
 .confetti{position:absolute;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:45;animation:confFall .95s ease-out forwards}
 @keyframes confFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
@@ -982,8 +1078,6 @@ header.site nav.main{display:none}
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20 11.8a8 8 0 0 1-11.9 7L4 20l1.3-4A8 8 0 1 1 20 11.8Z"/><path d="M9.2 8.6c-.3.7-.1 1.6.5 2.5a6 6 0 0 0 2.9 2.3c.9.3 1.6.1 2-.3l.5-.8-1.8-.9-.7.6a4.6 4.6 0 0 1-1.9-1.9l.6-.7-.9-1.8Z"/></symbol>
 </svg>
-
-<div class="vnote" id="vnote">نسخة أولى للمراجعة — الأماكن المعلّمة بـ <b>«تحت تأكيد»</b> محتاجة كلمة من إدارة الحضانة قبل النشر.<button type="button" id="vnoteX" aria-label="إخفاء الملاحظة">×</button></div>
 
 <header class="site">
   <div class="wrap bar">
@@ -1678,7 +1772,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     hintEl.textContent='دوس على أي حرف، هيظهر ويتنطق مع كلمة تبدأ بيه';
     body.appendChild(el('p','act-lead','اختار حرف من الـ ٢٨ حرف — كل حرف معاه كلمة وصورة.'));
     var stage=el('div','lstage');
-    stage.innerHTML='<span class="big-l">؟</span><span class="word">دوس على حرف</span><span class="hintw">هتلاقي الحرف والكلمة اللي تبدأ بيه</span>';
+    stage.innerHTML='<span class="big-l">👇</span><span class="word">دوس على أي حرف</span><span class="hintw">هتسمع الحرف والكلمة اللي بتبدأ بيه</span>';
     var grid=el('div','lgrid');
     LETTERS.forEach(function(L,li){
       var b=el('button','act-btn',L[0]); b.type='button'; b.setAttribute('aria-label','حرف '+L[1]);
@@ -2956,10 +3050,6 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     tabs.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-tab')===cur); });
   },{passive:true});
 
-  /* dismissible review note */
-  var note=document.getElementById('vnote'), nx=document.getElementById('vnoteX');
-  try{ if(localStorage.getItem('nour-vnote')==='0' && note) note.hidden=true; }catch(e){}
-  if(nx) nx.addEventListener('click',function(){ if(note) note.hidden=true; try{ localStorage.setItem('nour-vnote','0'); }catch(e){} });
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 /* حضانة نور الإسلام — offline cache */
-const CACHE = 'nour-alislam-v25';
+const CACHE = 'nour-alislam-v26';
 const CORE = ['./', './index.html', './manifest.json', './img/logo.svg', './img/icon-192.png', './img/icon-512.png'];
 
 self.addEventListener('install', (e) => {

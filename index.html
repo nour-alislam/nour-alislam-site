@@ -2133,7 +2133,17 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
   function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
 
   var ac=null;
-  function tone(kind){
+  var SFX={}, SFX_ALL=[];
+  function sfx(name){
+    try{
+      var a=SFX[name];
+      if(!a){ a=new Audio('audio/sfx/'+name+'.mp3'); a.preload='auto'; SFX[name]=a; SFX_ALL.push(a); }
+      a.pause(); try{ a.currentTime=0; }catch(e){}
+      var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  function beep(kind){
     try{
       if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
       if(ac.state==='suspended') ac.resume();
@@ -2146,6 +2156,10 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.24);
       });
     }catch(e){}
+  }
+  function tone(kind){
+    var name = kind==='ok' ? 'ok' : kind==='bad' ? 'bad' : 'tap';
+    if(!sfx(name)) beep(kind);
   }
   function say(txt){
     try{
@@ -3511,6 +3525,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     if(g) glyphUse.setAttribute('href',g.getAttribute('href'));
     clear(body); ACTS[key]();
     ov.hidden=false;
+    sfx('open');
     document.body.style.overflow='hidden';
     var x=ov.querySelector('.actov-x'); if(x) x.focus();
     ov.querySelector('.actov-body').scrollTop=0;
@@ -3519,6 +3534,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
   function stopEverything(){
     try{ if(typeof vEl!=='undefined' && vEl) vEl.pause(); }catch(e){}
     try{ if(ACTS && ACTS._stop) ACTS._stop(); }catch(e){}
+    try{ SFX_ALL.forEach(function(a){ try{ a.pause(); }catch(e){} }); }catch(e){}
     try{ document.querySelectorAll('audio').forEach(function(a){ try{ a.pause(); }catch(e){} }); }catch(e){}
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   }

@@ -954,6 +954,7 @@ header.site nav.main{display:none}
 .greet-kicker{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #ffe7b8;color:#a9730a;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px}
 .greet-art{width:92px;height:92px;border-radius:24px;object-fit:cover;flex:0 0 auto;box-shadow:0 12px 24px -16px rgba(23,37,84,.7)}
 .goalcard{background:#fff;border:1px solid #fff;border-radius:24px;padding:14px 16px;box-shadow:var(--pill-sh);margin-bottom:12px}
+.goal-head b{font-size:14.5px;letter-spacing:.3px}
 .goal-head{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:#1f2a5e;font-size:15px}
 .goal-head b{background:#fff6dd;border:1px solid #ffe3a3;color:#a9730a;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
 .goal-stars{display:flex;gap:9px;justify-content:center;margin:10px 0 6px;font-size:30px;line-height:1}
@@ -1080,12 +1081,11 @@ header.site nav.main{display:none}
 @keyframes confFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
 
 /* celebration as a small banner so the letter card stays visible */
-.cheer{position:absolute!important;inset:auto 0 auto 0!important;bottom:16px!important;left:50%!important;right:auto!important;top:auto!important;
-  display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;
-  width:max-content!important;max-width:90%!important;height:auto!important;padding:10px 24px!important;
+.cheer{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  width:max-content!important;max-width:92%!important;height:auto!important;margin:12px auto 4px!important;padding:9px 22px!important;
   background:#FFF6D6!important;border:3px solid #FFD86B!important;border-radius:999px!important;
-  box-shadow:0 12px 26px rgba(200,140,0,.30)!important;transform:translateX(-50%) scale(.86)!important;z-index:40!important}
-.cheer.on{transform:translateX(-50%) scale(1)!important;opacity:1!important}
+  box-shadow:0 10px 22px rgba(200,140,0,.22)!important;transform:scale(.9)!important;z-index:40!important}
+.cheer.on{transform:scale(1)!important;opacity:1!important}
 .cheer .cst{font-size:26px!important;line-height:1!important;filter:none!important}
 .cheer b{font-size:21px!important;color:#b06f00!important;font-weight:800!important}
 
@@ -1146,7 +1146,7 @@ header.site nav.main{display:none}
     </section>
 
     <section class="goalcard">
-      <div class="goal-head"><span>هدف النهارده</span><b id="goalCount">٠ من ٥</b></div>
+      <div class="goal-head"><span>هدف النهارده</span><b id="goalCount">★ ٠ من ٥</b></div>
       <div class="goal-stars" id="goalStars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
       <p class="goal-note">اجمع ٥ نجوم النهارده</p>
     </section>
@@ -2169,7 +2169,8 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
   function celebrate(host,txt){
     try{
       var w=el('div','cheer','<span class="cst">★</span><b>'+(txt||'أحسنت!')+'</b>');
-      body.appendChild(w);
+      var host2=(host&&host.nodeType===1)?host:body;
+      host2.appendChild(w);
       setTimeout(function(){ w.classList.add('on'); },20);
       setTimeout(function(){ w.classList.remove('on'); setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); },260); },1250);
     }catch(e){}
@@ -2228,6 +2229,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         var pic=stage.querySelector('.lpic');
         if(pic){ pic.addEventListener('click',function(){ voice('l'+(li+1)); sparkle(pic); }); }
         tone('ok'); voice('l'+(li+1)); sparkle(stage); celebrate(stage); addStar(1);
+        try{requestAnimationFrame(function(){var rb=body.getBoundingClientRect(),rs=stage.getBoundingClientRect();if(rs.bottom>rb.bottom)body.scrollTop+=(rs.bottom-rb.bottom)+16;else if(rs.top<rb.top)body.scrollTop-=(rb.top-rs.top)+16;});}catch(e){}
       });
       grid.appendChild(b);
     });
@@ -2348,6 +2350,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         var pic=stage.querySelector('.lpic');
         if(pic){ pic.addEventListener('click',function(){ voice('l'+(li+1)); sparkle(pic); }); }
         tone('ok'); voice('l'+(li+1)); sparkle(stage); celebrate(stage); addStar(1);
+        try{requestAnimationFrame(function(){var rb=body.getBoundingClientRect(),rs=stage.getBoundingClientRect();if(rs.bottom>rb.bottom)body.scrollTop+=(rs.bottom-rb.bottom)+16;else if(rs.top<rb.top)body.scrollTop-=(rb.top-rs.top)+16;});}catch(e){}
       });
       grid.appendChild(b);
     });
@@ -3021,6 +3024,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
           + (E[3]?'<span class="enpic" role="button" tabindex="0" aria-label="صورة '+E[1]+'"><svg viewBox="0 0 100 100"><use href="'+E[3]+'"/></svg></span>':'')
           + '<span class="word">'+E[1]+'</span><span class="hintw">'+E[2]+'</span>';
         tone('ok'); voice('e-'+E[0].toLowerCase()); sparkle(stage); celebrate(stage); addStar(1);
+        try{requestAnimationFrame(function(){var rb=body.getBoundingClientRect(),rs=stage.getBoundingClientRect();if(rs.bottom>rb.bottom)body.scrollTop+=(rs.bottom-rb.bottom)+16;else if(rs.top<rb.top)body.scrollTop-=(rb.top-rs.top)+16;});}catch(e){}
       });
       grid.appendChild(b);
     });
@@ -3728,7 +3732,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     var S=readS(), total=S.total||0;
     if(pill) pill.textContent=ar(total);
     var today=getDay();
-    if(gCount) gCount.textContent=ar(Math.min(today,goal))+' من '+ar(goal);
+    if(gCount) gCount.textContent='★ '+ar(Math.min(today,goal))+' من '+ar(goal);
     if(gStars){ Array.prototype.forEach.call(gStars.children,function(el,i){ el.classList.toggle('on', i<today); }); }
     document.querySelectorAll('.cards.big .card[data-act]').forEach(function(c){
       var k=c.getAttribute('data-act'), v=(S.by||{})[k]||0;

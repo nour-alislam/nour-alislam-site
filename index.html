@@ -767,6 +767,20 @@ html[data-theme="dark"] .acard{background:#122036;border-color:#22304a}
 html[data-theme="dark"] .acard .aname,html[data-theme="dark"] .astage .aname,html[data-theme="dark"] .aqname{color:#e8f0ff}
 html[data-theme="dark"] .astage{background:#101a2b;border-color:#22304a}
 @media (max-width:620px){.agrid{grid-template-columns:repeat(3,1fr)}}
+
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.mcard{border:2px solid #E2EAF6;background:#fff;border-radius:20px;padding:16px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Cairo',sans-serif;transition:transform .15s,box-shadow .2s}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 14px 22px -20px #172554}
+.mcard.on{border-color:#FFC53D;background:#FFF8E8}
+.mcard .msyl{font-family:'Tajawal',sans-serif;font-size:40px;font-weight:800;color:#172554;line-height:1.2}
+.mcard small{font-size:11.5px;font-weight:800;color:#c07a00}
+.mcard.stretch .msyl{animation:mstretch 1.3s ease-in-out;display:inline-block}
+@keyframes mstretch{0%{letter-spacing:0}50%{letter-spacing:.22em;transform:scale(1.08)}100%{letter-spacing:0}}
+.mwbig{font-family:'Tajawal',sans-serif;font-size:52px;font-weight:800;color:#172554;line-height:1.3}
+.mwbig.ghost{color:#C9D6E8}
+.msyl.sm{font-family:'Tajawal',sans-serif;font-size:32px;font-weight:800;color:#172554}
+html[data-theme="dark"] .mcard{background:#122036;border-color:#22304a}
+html[data-theme="dark"] .mcard .msyl,html[data-theme="dark"] .mwbig,html[data-theme="dark"] .msyl.sm{color:#e8f0ff}
 </style>
 </head>
 <body>
@@ -888,6 +902,13 @@ html[data-theme="dark"] .astage{background:#101a2b;border-color:#22304a}
           <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy" style="object-position:50% 18%"><div class="glyph"><svg class="ill"><use href="#il-owl"/></svg></div></div>
           <h3>الحركات والمد</h3>
           <p>الفتحة والكسرة والضمة بتغيّر صوت الحرف، بأمثلة مسموعة وبعدها لعبة اختيار بنجوم.</p>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
+        </div>
+        <div class="card sky" data-act="madd" data-title="المد">
+          <span class="live-badge"><i></i>تفاعلي</span>
+          <div class="cardart"><img src="img/art-2.jpg" alt="" loading="lazy" style="object-position:50% 58%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
+          <h3>المد: ألف وواو وياء</h3>
+          <p>بَا / بِي / بُو — نمدّ الصوت بالحرف، وبعدها ٥ أسئلة: شكل المد وحرف المد في الكلمة.</p>
           <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
         </div>
         <div class="card sky" data-act="numbers" data-title="الأرقام والحساب">
@@ -2177,6 +2198,89 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
         });
         g.appendChild(row);
         setTimeout(function(){ voice('aq'); setTimeout(function(){ voice(cur[0]); },700); },300);
+      }
+      ask();
+    });
+  };
+
+  /* ---------- madd ---------- */
+  ACTS.madd=function(){
+    hintEl.textContent='المد: بنمطّ الصوت بالحرف — ألف ولا واو ولا ياء';
+    var intro=el('p','act-lead','المد معناه إننا نمدّ الصوت بالحرف. دوس على كل واحد تسمعه: بَا، بِي، بُو.');
+    body.appendChild(intro);
+    var grid=el('div','mgrid');
+    var SYL=[['بَا','md1','مد بالألف'],['بِي','md2','مد بالياء'],['بُو','md3','مد بالواو']];
+    SYL.forEach(function(S,i){
+      var b=el('button','mcard','<span class="msyl">'+S[0]+'</span><small>'+S[2]+'</small>');
+      b.type='button'; b.setAttribute('aria-label',S[2]);
+      b.addEventListener('click',function(){
+        grid.querySelectorAll('.mcard.on').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on','stretch');
+        setTimeout(function(){ b.classList.remove('stretch'); },1400);
+        voice(S[1]); tone('ok');
+        if(!b.dataset.done){ b.dataset.done='1'; addStar(1); sparkle(b); }
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+    var play=el('button','act-pill','العب: ٥ أسئلة عن المد'); play.type='button';
+    body.appendChild(play);
+    play.addEventListener('click',function(){
+      if(play.parentNode) play.parentNode.removeChild(play);
+      if(intro.parentNode) intro.parentNode.removeChild(intro);
+      if(grid.parentNode) grid.parentNode.removeChild(grid);
+      var g=el('div','astage2'), lead=el('p','act-lead','');
+      body.appendChild(lead); body.appendChild(g);
+      var round=0, right=0, locked=false;
+      var WORDS=[['بَاب','bw1','ا'],['فِيل','bw2','ي'],['نُور','bw3','و'],['مَاء','bw4','ا']];
+      function ask(){
+        if(right>=5){
+          clear(g);
+          g.appendChild(el('p','q','★ ★ ★ عرفت المد بالألف والواو والياء. تحفة!'));
+          var again=el('button','act-pill','العبه تاني'); again.type='button';
+          again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
+          g.appendChild(again); return;
+        }
+        round++; locked=false; clear(g);
+        lead.textContent='سؤال '+ar(round)+' من ٥ — نجومك: '+ar(right);
+        var isWord = round%2===0;
+        var cur, prompt, opts;
+        if(isWord){
+          cur=WORDS[Math.floor(Math.random()*WORDS.length)];
+          prompt='mq2'; opts=[['ا','ا'],['و','و'],['ي','ي']];
+          g.appendChild(el('div','mwbig',cur[0]));
+          g.appendChild(el('div','aqname','إيه حرف المد في الكلمة؟'));
+        } else {
+          cur=SYL[Math.floor(Math.random()*SYL.length)];
+          prompt='mq'; opts=SYL.map(function(S){ return [S[0],S[0]]; });
+          g.appendChild(el('div','mwbig ghost','؟'));
+          g.appendChild(el('div','aqname','اسمع المد واختار شكله'));
+        }
+        var hear=el('button','act-pill','اسمع تاني'); hear.type='button';
+        hear.addEventListener('click',function(){
+          voice(prompt);
+          setTimeout(function(){ voice(isWord?cur[1]:cur[1]); }, isWord?900:900);
+        });
+        g.appendChild(hear);
+        var row=el('div','mrow');
+        opts.forEach(function(O){
+          var b=el('button','shapebtn wide mopt','<span class="msyl sm">'+O[0]+'</span>');
+          b.type='button';
+          b.addEventListener('click',function(){
+            if(locked) return;
+            var answer = isWord ? cur[2] : cur[0];
+            if(O[0]===answer){
+              locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+              setTimeout(ask,1000);
+            } else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){ b.classList.remove('no'); },500); }
+          });
+          row.appendChild(b);
+        });
+        g.appendChild(row);
+        setTimeout(function(){
+          voice(prompt);
+          setTimeout(function(){ voice(isWord?cur[1]:cur[1]); },900);
+        },300);
       }
       ask();
     });

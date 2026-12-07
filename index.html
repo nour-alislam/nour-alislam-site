@@ -2280,7 +2280,11 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       audio.playbackRate = SLOW;
       audio.src=url;
       var p=audio.play();
-      if(p && p.catch){ p.catch(function(){ if(!retried){ retried=true; setTimeout(play,400); } else { state('error'); } }); }
+      if(p && p.catch){ p.catch(function(err){
+        var name=(err&&err.name)||'';
+        if(name==='NotAllowedError'){ state('idle'); metaText('دوس «اسمع الآية» تاني'); return; }
+        if(!retried){ retried=true; setTimeout(play,400); } else { state('error'); }
+      }); }
     }
     function toRepeat(){
       state('repeat');

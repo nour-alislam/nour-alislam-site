@@ -1178,6 +1178,17 @@ html[data-theme="dark"] .tabbar a.on,html[data-theme="dark"] .tabbar button.on{b
 html[data-theme="dark"] .visit-strip{background:linear-gradient(120deg,#131d31,#16233a);border-color:#25324b}
 html[data-theme="dark"] .visit-strip span{color:#e9eeff}
 
+
+/* digits must never read as a dot: bigger + heavier where a count is shown */
+.h-emj{width:.74em;height:.74em;vertical-align:-.07em;margin-inline-start:.22em;display:inline-block}
+.star-pill{font-size:15px;padding:8px 13px}
+.star-pill b{font-size:20px;font-weight:900;line-height:1;min-width:1.05em;text-align:center;display:inline-block}
+.goal-head b{font-size:16px;font-weight:900;padding:4px 12px}
+.goal-note{font-size:14px;font-weight:700;color:#5a7a95}
+.goal-note .num{font-size:1.4em;font-weight:900;color:#a9730a;vertical-align:-.06em}
+.pcard{font-size:13px;font-weight:900;padding:4px 10px}
+.actov-stars{font-size:14px;font-weight:900}
+.cards.big .card .live-badge{font-size:11px;font-weight:900}
 /* cool activity overlays so screens read as one brand */
 .actov{background:linear-gradient(180deg,#e7f4ff 0%,#f4fbff 58%,#ecf8ff 100%)}
 .lstage{background:linear-gradient(160deg,#ffffff,#f1faff);border-color:#fff;box-shadow:0 20px 44px -34px rgba(15,74,124,.7)}
@@ -1233,7 +1244,7 @@ html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31
     <section class="greet">
       <div>
         <span class="greet-kicker">حضانة نور الإسلام الخاصة · منطي</span>
-        <h1>أهلاً يا بطل! 👋</h1>
+        <h1>أهلاً يا بطل! <svg class="h-emj" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="#ffc629"/><g stroke="#ffb300" stroke-width="2" stroke-linecap="round"><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.5 5.5 7.2 7.2M16.8 16.8l1.7 1.7M18.5 5.5 16.8 7.2M7.2 16.8l-1.7 1.7"/></g></svg></h1>
         <p>اختار نشاط وابدأ اللعب والتعلّم</p>
       </div>
       <img class="greet-art" src="img/logo-mark.png" alt="لوجو حضانة نور الإسلام الخاصة">
@@ -1242,7 +1253,7 @@ html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31
     <section class="goalcard">
       <div class="goal-head"><span>هدف النهارده</span><b id="goalCount">★ ٠ من ٥</b></div>
       <div class="goal-stars" id="goalStars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
-      <p class="goal-note">اجمع ٥ نجوم النهارده</p>
+      <p class="goal-note">اجمع <span class="num">٥</span> نجوم النهارده</p>
     </section>
 
     <div class="visit-strip">
@@ -1255,7 +1266,7 @@ html[data-theme="dark"] .actov{background:linear-gradient(180deg,#0b1524,#101d31
     <div class="wrap">
       <div class="sec-head">
         <span class="brandline">حضانة نور الإسلام الخاصة</span>
-        <h2>المسارات 🧸</h2>
+        <h2>المسارات <svg class="h-emj" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="2.6" width="8" height="8" rx="2.6" fill="#1f74c4"/><rect x="13.4" y="2.6" width="8" height="8" rx="2.6" fill="#a9d9f7"/><rect x="2.6" y="13.4" width="8" height="8" rx="2.6" fill="#a9d9f7"/><rect x="13.4" y="13.4" width="8" height="8" rx="2.6" fill="#1f74c4"/></svg></h2>
         <p>دوس على أي كارت وابدأ على طول — كل الأنشطة شغّالة والأصوات جوه الموقع.</p>
       </div>
       <div class="cards big">

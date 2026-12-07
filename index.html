@@ -407,6 +407,9 @@ html[data-theme="dark"] .parade svg{opacity:.55}
 .actov-top .glyph{width:46px;height:46px;margin:0;border-radius:15px}
 .actov-top .glyph .ill{width:32px;height:32px}
 .actov-top h3{font-size:18px;font-weight:800;flex:1;line-height:1.35}
+.actov-slow{border:1px solid #FFD79A;background:#FFF8E8;color:#a15c00;font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;border-radius:999px;padding:8px 14px;cursor:pointer;margin-inline-end:8px}
+.actov-slow:active{transform:scale(.96)}
+.actov-slow.playing{background:#FFE9BF}
 .actov-x{width:40px;height:40px;border-radius:50%;border:1px solid #e6ecf5;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#42526b;padding:0}
 .actov-x:hover{background:#f2f6fd}
 .actov-body{padding:16px 18px 8px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1;position:relative}
@@ -794,6 +797,16 @@ html[data-theme="dark"] .mcard .msyl,html[data-theme="dark"] .mwbig,html[data-th
 @keyframes wshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 html[data-theme="dark"] .wslot,html[data-theme="dark"] .wtile{background:#122036;border-color:#22304a;color:#e8f0ff}
 html[data-theme="dark"] .wslot.filled{background:#0f2a1c;border-color:#16A34A}
+
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.ccard{border:2px solid #E2EAF6;background:#fff;border-radius:18px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Cairo',sans-serif;transition:transform .15s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 14px 22px -20px #172554}
+.ccard.on{border-color:#FFC53D;background:#FFF8E8}
+.ccard small{font-size:12.5px;font-weight:800;color:#172554}
+.cdot{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);display:block}
+.cdot.big{width:52px;height:52px}
+html[data-theme="dark"] .ccard{background:#122036;border-color:#22304a}
+html[data-theme="dark"] .ccard small{color:#e8f0ff}
 </style>
 </head>
 <body>
@@ -957,6 +970,13 @@ html[data-theme="dark"] .wslot.filled{background:#0f2a1c;border-color:#16A34A}
           <div class="cardart"><img src="img/art-4.jpg" alt="" loading="lazy" style="object-position:50% 62%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
           <h3>الحيوانات وأماكنها</h3>
           <p>١٢ حيوان بأسمائهم المسموعة، وتعرف فين بيعيش كل واحد: غابة ولا مزرعة ولا بحر.</p>
+          <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
+        </div>
+        <div class="card sky" data-act="world" data-title="دنيا حوالينا">
+          <span class="live-badge"><i></i>تفاعلي</span>
+          <div class="cardart"><img src="img/art-5.jpg" alt="" loading="lazy" style="object-position:50% 55%"><div class="glyph"><svg class="ill"><use href="#il-kid"/></svg></div></div>
+          <h3>دنيا حوالينا: الألوان</h3>
+          <p>٦ ألوان بأسمائها المسموعة، وبعدها ٥ أسئلة: دوس على اللون اللي تسمعه.</p>
           <button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5 5 12l11 7z"/></svg> ابدأ النشاط</button>
         </div>
         <div class="card mint" data-act="speech" data-title="النطق والتخاطب">
@@ -1440,6 +1460,7 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
     <div class="actov-top">
       <span class="glyph" id="actGlyph"><svg class="ill"><use href="#il-lion"/></svg></span>
       <h3 id="actTitle">نشاط</h3>
+      <button class="actov-slow" id="slowBtn" type="button" aria-label="اسمع الكلمة أبطأ">أبطأ</button>
       <button class="actov-x" data-close aria-label="اقفل النشاط">&times;</button>
     </div>
     <div class="actov-body" id="actBody"></div>
@@ -2367,6 +2388,70 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       setTimeout(function(){ voice('wq'); setTimeout(function(){ voice(cur.au); },1200); },250);
     }
     ask();
+  };
+
+  /* ---------- world (colors) ---------- */
+  ACTS.world=function(){
+    hintEl.textContent='دنيا حوالينا: الألوان — دوس تسمع الاسم';
+    var intro=el('p','act-lead','الألوان حوالينا في كل حاجة. دوس على أي لون تسمع اسمه.');
+    body.appendChild(intro);
+    var COLORS=[['أحمر','c1','#E23B3B'],['أزرق','c2','#2F6FE4'],['أصفر','c3','#F2C200'],['أخضر','c4','#2FA84F'],['أبيض','c5','#FFFFFF'],['أسود','c6','#1A1A1A']];
+    var grid=el('div','cgrid');
+    COLORS.forEach(function(C){
+      var b=el('button','ccard','<span class="cdot" style="background:'+C[2]+'"></span><small>'+C[0]+'</small>');
+      b.type='button'; b.setAttribute('aria-label',C[0]);
+      b.addEventListener('click',function(){
+        grid.querySelectorAll('.ccard.on').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on'); tone('ok'); voice(C[1]); sparkle(b);
+        if(!b.dataset.done){ b.dataset.done='1'; addStar(1); }
+      });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+    var play=el('button','act-pill','العب: ٥ أسئلة ألوان'); play.type='button';
+    body.appendChild(play);
+    play.addEventListener('click',function(){
+      if(play.parentNode) play.parentNode.removeChild(play);
+      if(intro.parentNode) intro.parentNode.removeChild(intro);
+      if(grid.parentNode) grid.parentNode.removeChild(grid);
+      var g=el('div','astage2'), lead=el('p','act-lead','');
+      body.appendChild(lead); body.appendChild(g);
+      var round=0, right=0, locked=false, cur=null;
+      function ask(){
+        if(right>=5){
+          clear(g);
+          g.appendChild(el('p','q','★ ★ ★ عرفت الألوان كلها. برافو!'));
+          var again=el('button','act-pill','العبه تاني'); again.type='button';
+          again.addEventListener('click',function(){ round=0; right=0; if(again.parentNode) again.parentNode.removeChild(again); ask(); });
+          g.appendChild(again); return;
+        }
+        round++; locked=false; clear(g);
+        lead.textContent='سؤال '+ar(round)+' من ٥ — نجومك: '+ar(right);
+        var pool=COLORS.slice().sort(function(){ return Math.random()-0.5; });
+        cur=pool[0];
+        var opts=pool.slice(0,3).sort(function(){ return Math.random()-0.5; });
+        g.appendChild(el('div','aqname','دوس على اللون: '+cur[0]));
+        var hear=el('button','act-pill','اسمع تاني'); hear.type='button';
+        hear.addEventListener('click',function(){ voice('cq'); setTimeout(function(){ voice(cur[1]); },1100); });
+        g.appendChild(hear);
+        var row=el('div','mrow');
+        opts.forEach(function(O){
+          var b=el('button','shapebtn wide copt','<span class="cdot big" style="background:'+O[2]+'"></span>');
+          b.type='button'; b.setAttribute('aria-label',O[0]);
+          b.addEventListener('click',function(){
+            if(locked) return;
+            if(O[0]===cur[0]){
+              locked=true; b.classList.add('ok'); right++; addStar(1); tone('ok'); voice('ok'); sparkle(b); celebrate(b);
+              setTimeout(ask,1000);
+            } else { b.classList.add('no'); tone('bad'); voice('try'); setTimeout(function(){ b.classList.remove('no'); },500); }
+          });
+          row.appendChild(b);
+        });
+        g.appendChild(row);
+        setTimeout(function(){ voice('cq'); setTimeout(function(){ voice(cur[1]); },1100); },300);
+      }
+      ask();
+    });
   };
 
   /* ---------- wiring ---------- */

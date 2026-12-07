@@ -24,34 +24,46 @@ SYM['l-fox'] = '''<symbol id="l-fox" viewBox="0 0 100 100">
 </symbol>'''
 
 SYM['l-camel'] = '''<symbol id="l-camel" viewBox="0 0 100 100">
-<ellipse cx="46" cy="62" rx="30" ry="18" fill="#D9A55F"/>
-<circle cx="42" cy="48" r="14" fill="#E4B77A"/>
-<path d="M70 60c6-6 10-14 12-24 1-4 6-4 6 1 0 12-4 22-8 28Z" fill="#D9A55F"/>
-<ellipse cx="86" cy="32" rx="10" ry="8" fill="#E4B77A"/>
-<circle cx="90" cy="30" r="2.6" fill="#3B2A1A"/>
-<path d="M94 34h5" stroke="#B8863F" stroke-width="2.6" stroke-linecap="round"/>
-<rect x="26" y="76" width="6" height="14" rx="3" fill="#C08F4E"/>
-<rect x="42" y="76" width="6" height="14" rx="3" fill="#C08F4E"/>
-<rect x="58" y="76" width="6" height="14" rx="3" fill="#C08F4E"/>
-<path d="M22 60c-4 0-6-4-4-8" stroke="#C08F4E" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="44" cy="58" rx="26" ry="16" fill="#D9A55F"/>
+<circle cx="42" cy="44" r="13" fill="#E4B77A"/>
+<path d="M64 56c8-2 14-8 18-16 2-4 7-3 7 2 0 10-6 20-14 26Z" fill="#D9A55F"/>
+<ellipse cx="88" cy="34" rx="9" ry="7" fill="#E4B77A"/>
+<path d="M82 28l2-6 4 4Z" fill="#C08F4E"/>
+<circle cx="90" cy="32" r="2.4" fill="#3B2A1A"/>
+<path d="M94 37h4" stroke="#B8863F" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="24" y="70" width="7" height="18" rx="3.5" fill="#C08F4E"/>
+<rect x="38" y="72" width="7" height="16" rx="3.5" fill="#C08F4E"/>
+<rect x="52" y="72" width="7" height="16" rx="3.5" fill="#C08F4E"/>
+<path d="M18 54c-4-2-4-8 0-10" stroke="#C08F4E" stroke-width="3" fill="none" stroke-linecap="round"/>
 </symbol>'''
 
 SYM['l-horse'] = '''<symbol id="l-horse" viewBox="0 0 100 100">
-<path d="M34 78c-4-16 0-30 10-38 8-7 18-8 24-4 6 4 6 12 2 16l-10 8c-2 8-2 12 2 18Z" fill="#B4763C"/>
-<path d="M40 40c-6-4-6-14 2-18 6-3 12 0 12 6l-2 10Z" fill="#C98A4B"/>
-<path d="M42 24c0-8 4-12 10-12l2 10Z" fill="#8C5A2B"/>
-<circle cx="55" cy="40" r="3.4" fill="#3B2A1A"/><circle cx="56.2" cy="39" r="1.2" fill="#fff"/>
-<path d="M62 52c4 1 6 4 6 8" stroke="#8C5A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M38 46c-2 10-2 22 0 30" stroke="#8C5A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="46" cy="52" rx="26" ry="17" fill="#B4763C"/>
+<path d="M62 44c4-10 10-16 16-18 4-1 6 2 6 6 0 8-4 14-10 18Z" fill="#B4763C"/>
+<ellipse cx="80" cy="28" rx="10" ry="7" fill="#C98A4B" transform="rotate(-12 80 28)"/>
+<path d="M74 22l-2-8 7 5Z" fill="#8C5A2B"/>
+<circle cx="84" cy="26" r="2.4" fill="#3B2A1A"/>
+<ellipse cx="90" cy="32" rx="2.4" ry="1.8" fill="#8C5A2B"/>
+<path d="M66 40c-2-8 0-14 4-18" stroke="#3B2A1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="26" y="64" width="7" height="22" rx="3.5" fill="#A06A34"/>
+<rect x="40" y="66" width="7" height="20" rx="3.5" fill="#A06A34"/>
+<rect x="54" y="66" width="7" height="20" rx="3.5" fill="#A06A34"/>
+<rect x="64" y="64" width="7" height="22" rx="3.5" fill="#A06A34"/>
+<path d="M20 48c-6 4-8 12-6 18 2-6 6-10 10-12Z" fill="#8C5A2B"/>
 </symbol>'''
 
 SYM['l-sheep'] = '''<symbol id="l-sheep" viewBox="0 0 100 100">
-<g fill="#FFF6EA"><circle cx="34" cy="52" r="14"/><circle cx="50" cy="42" r="16"/><circle cx="66" cy="52" r="14"/><circle cx="42" cy="66" r="14"/><circle cx="60" cy="66" r="14"/></g>
-<ellipse cx="50" cy="58" rx="20" ry="22" fill="#F3D3B3"/>
-<ellipse cx="28" cy="52" rx="7" ry="5" fill="#E8B98F"/><ellipse cx="72" cy="52" rx="7" ry="5" fill="#E8B98F"/>
-<circle cx="43" cy="55" r="3.2" fill="#3B2A1A"/><circle cx="57" cy="55" r="3.2" fill="#3B2A1A"/>
-<path d="M50 62l-4 3h8Z" fill="#D98F8F"/>
-<path d="M44 70c4 3 8 3 12 0" stroke="#C98A6A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g fill="#FFFFFF" stroke="#E6DCCC" stroke-width="2">
+<circle cx="30" cy="46" r="13"/><circle cx="48" cy="34" r="14"/><circle cx="68" cy="44" r="13"/>
+<circle cx="26" cy="62" r="12"/><circle cx="48" cy="58" r="15"/><circle cx="70" cy="60" r="12"/>
+<circle cx="38" cy="74" r="11"/><circle cx="60" cy="74" r="11"/></g>
+<ellipse cx="50" cy="56" rx="17" ry="18" fill="#F3D3B3"/>
+<ellipse cx="26" cy="54" rx="8" ry="5" fill="#E8B98F" transform="rotate(-15 26 54)"/>
+<ellipse cx="74" cy="54" rx="8" ry="5" fill="#E8B98F" transform="rotate(15 74 54)"/>
+<circle cx="43" cy="54" r="3.2" fill="#3B2A1A"/><circle cx="57" cy="54" r="3.2" fill="#3B2A1A"/>
+<path d="M50 61l-4 3h8Z" fill="#D98F8F"/>
+<path d="M45 68c3 2 7 2 10 0" stroke="#C98A6A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M34 84h4M52 86h4M66 84h4" stroke="#E8B98F" stroke-width="4" stroke-linecap="round"/>
 </symbol>'''
 
 SYM['l-hen'] = '''<symbol id="l-hen" viewBox="0 0 100 100">
@@ -85,14 +97,16 @@ SYM['l-pomegranate'] = '''<symbol id="l-pomegranate" viewBox="0 0 100 100">
 </symbol>'''
 
 SYM['l-falcon'] = '''<symbol id="l-falcon" viewBox="0 0 100 100">
-<circle cx="50" cy="52" r="27" fill="#8C6239"/>
-<path d="M50 79c-10 0-18-6-18-14 0-6 8-10 18-10s18 4 18 10c0 8-8 14-18 14Z" fill="#D9B98A"/>
-<path d="M50 62l-5 5h10Z" fill="#F5A623"/>
-<path d="M50 66c-2 4-2 8 0 11 2-3 2-7 0-11Z" fill="#E08A1E"/>
-<circle cx="39" cy="45" r="6" fill="#F5A623"/><circle cx="61" cy="45" r="6" fill="#F5A623"/>
-<circle cx="39" cy="45" r="3" fill="#2B3440"/><circle cx="61" cy="45" r="3" fill="#2B3440"/>
-<path d="M24 40c-6 2-10 8-10 14 6-2 10-6 12-10Z" fill="#6E4A28"/>
-<path d="M76 40c6 2 10 8 10 14-6-2-10-6-12-10Z" fill="#6E4A28"/>
+<ellipse cx="46" cy="60" rx="24" ry="18" fill="#8C6239"/>
+<path d="M30 56c8-8 20-10 30-6 6 3 8 9 4 13-10 6-24 4-34-7Z" fill="#F7E3CC"/>
+<circle cx="60" cy="40" r="18" fill="#8C6239"/>
+<path d="M56 24c-10 0-18 8-18 16 0 6 3 11 8 14 0-8 6-14 14-16 6-1 9-4 9-8 0-4-6-6-13-6Z" fill="#A97748"/>
+<path d="M74 34c8 2 14 8 16 14-6 2-14 1-20-4Z" fill="#F5A623"/>
+<path d="M78 48c6 0 10 3 10 3s-5 4-11 3Z" fill="#E08A1E"/>
+<circle cx="62" cy="36" r="4" fill="#2B3440"/><circle cx="63.4" cy="34.8" r="1.4" fill="#fff"/>
+<path d="M52 44c4-2 8-2 11 0-3 3-7 3-11 0Z" fill="#2B3440" opacity=".8"/>
+<path d="M30 74l-4 10M50 78v8" stroke="#E08A1E" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M26 56c-8-4-14-2-16 4 6 4 12 4 16 0Z" fill="#6E4A28"/>
 </symbol>'''
 
 SYM['l-frog'] = '''<symbol id="l-frog" viewBox="0 0 100 100">
@@ -131,15 +145,16 @@ SYM['l-grapes'] = '''<symbol id="l-grapes" viewBox="0 0 100 100">
 </symbol>'''
 
 SYM['l-gazelle'] = '''<symbol id="l-gazelle" viewBox="0 0 100 100">
-<path d="M40 22c-4-8-2-14 2-18M44 22c0-8 2-12 6-16" stroke="#8C6239" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M60 22c4-8 2-14-2-18M56 22c0-8-2-12-6-16" stroke="#8C6239" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="50" cy="54" rx="24" ry="26" fill="#D9A05B"/>
-<ellipse cx="28" cy="46" rx="9" ry="5" fill="#C98A4B" transform="rotate(-20 28 46)"/><ellipse cx="72" cy="46" rx="9" ry="5" fill="#C98A4B" transform="rotate(20 72 46)"/>
-<ellipse cx="50" cy="66" rx="14" ry="13" fill="#F3D3B3"/>
-<circle cx="40" cy="50" r="3.4" fill="#3B2A1A"/><circle cx="60" cy="50" r="3.4" fill="#3B2A1A"/>
-<circle cx="41.2" cy="49" r="1.2" fill="#fff"/><circle cx="61.2" cy="49" r="1.2" fill="#fff"/>
-<path d="M50 62l-4 4h8Z" fill="#8C5A2B"/>
-<path d="M44 74c4 3 8 3 12 0" stroke="#C98A6A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M40 30c-6-6-8-14-4-22M46 30c-2-8-1-14 3-19" stroke="#8C6239" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M60 30c6-6 8-14 4-22M54 30c2-8 1-14-3-19" stroke="#8C6239" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="50" cy="52" rx="22" ry="24" fill="#D9A05B"/>
+<path d="M30 42c-8-6-14-4-16 2 4 4 10 6 16 4Z" fill="#C98A4B"/>
+<path d="M70 42c8-6 14-4 16 2-4 4-10 6-16 4Z" fill="#C98A4B"/>
+<ellipse cx="50" cy="64" rx="13" ry="14" fill="#F7E3CC"/>
+<circle cx="40" cy="48" r="3.4" fill="#3B2A1A"/><circle cx="60" cy="48" r="3.4" fill="#3B2A1A"/>
+<circle cx="41.2" cy="47" r="1.2" fill="#fff"/><circle cx="61.2" cy="47" r="1.2" fill="#fff"/>
+<path d="M50 60l-4 4h8Z" fill="#8C5A2B"/>
+<path d="M45 70c3 2 7 2 10 0" stroke="#C98A6A" stroke-width="2" fill="none" stroke-linecap="round"/>
 </symbol>'''
 
 SYM['l-elephant'] = '''<symbol id="l-elephant" viewBox="0 0 100 100">
@@ -153,11 +168,12 @@ SYM['l-elephant'] = '''<symbol id="l-elephant" viewBox="0 0 100 100">
 </symbol>'''
 
 SYM['l-lemon'] = '''<symbol id="l-lemon" viewBox="0 0 100 100">
-<path d="M50 20c14 0 26 12 26 26 0 16-12 28-26 28S24 62 24 46c0-14 12-26 26-26Z" fill="#FFD84D"/>
-<path d="M50 16l-4-6 4 2 4-2-4 6Z" fill="#E0B800"/>
-<path d="M50 74l-4 8 4-2 4 2-4-8Z" fill="#E0B800"/>
-<path d="M50 20c-8 0-16 8-18 18" stroke="#FFF1A8" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
-<path d="M40 52c6 4 14 4 20 0" stroke="#E0B800" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>
+<path d="M28 40c6-12 22-18 34-12 12 6 16 22 10 34-6 12-22 18-34 12-12-6-16-22-10-34Z" fill="#FFD84D"/>
+<path d="M24 34c-4 2-6 6-5 9 3 0 6-2 8-5Z" fill="#F2C400"/>
+<path d="M76 68c4-2 6-6 5-9-3 0-6 2-8 5Z" fill="#F2C400"/>
+<path d="M56 26c2-8 8-12 15-12-2 9-7 13-15 12Z" fill="#4CC06B"/>
+<path d="M34 36c-5 6-7 14-5 21" stroke="#FFF3A8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".95"/>
+<circle cx="62" cy="60" r="2.6" fill="#F2C400" opacity=".55"/><circle cx="50" cy="70" r="2.2" fill="#F2C400" opacity=".45"/>
 </symbol>'''
 
 SYM['l-banana'] = '''<symbol id="l-banana" viewBox="0 0 100 100">
@@ -179,14 +195,16 @@ SYM['l-bee'] = '''<symbol id="l-bee" viewBox="0 0 100 100">
 </symbol>'''
 
 SYM['l-hoopoe'] = '''<symbol id="l-hoopoe" viewBox="0 0 100 100">
-<ellipse cx="48" cy="66" rx="26" ry="20" fill="#E8A87C"/>
-<path d="M32 62c8-6 20-8 30-4 6 3 8 8 6 12-10 6-24 6-34-2Z" fill="#F3C6A5"/>
-<circle cx="62" cy="42" r="16" fill="#F0B98D"/>
-<path d="M50 30c-2-10 2-18 8-20 0 8 2 12 6 14-4 2-8 4-14 6Z" fill="#E8A87C"/>
-<path d="M56 26c0-8 4-14 10-16 0 8-4 14-10 16Z" fill="#3B2A1A" opacity=".8"/>
-<path d="M76 42c10 0 16 3 16 3s-6 5-16 3Z" fill="#4A3728"/>
+<path d="M46 26c-4-10-2-18 2-22 2 8 6 10 10 12-4 3-8 6-12 10Z" fill="#E8A87C"/>
+<path d="M56 24c2-10 8-16 14-16-2 8-6 12-10 14Z" fill="#3B2A1A"/>
+<path d="M42 30c-6-8-4-16 0-20 0 8 4 10 8 12-3 2-6 5-8 8Z" fill="#F0B98D"/>
+<ellipse cx="48" cy="64" rx="26" ry="20" fill="#E8A87C"/>
+<path d="M30 60c8-8 20-10 30-4 6 3 8 9 5 13-10 6-24 4-35-9Z" fill="#F3C6A5"/>
+<path d="M34 62h20M36 70h18" stroke="#3B2A1A" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<circle cx="62" cy="42" r="15" fill="#F0B98D"/>
+<path d="M76 42c10 0 18 2 18 2s-8 6-18 3Z" fill="#4A3728"/>
 <circle cx="66" cy="39" r="3.2" fill="#3B2A1A"/><circle cx="67" cy="38" r="1.1" fill="#fff"/>
-<path d="M34 80l-3 8M52 84v6" stroke="#C97A4A" stroke-width="3" stroke-linecap="round"/>
+<path d="M34 82l-3 8M52 84v6" stroke="#C97A4A" stroke-width="3" stroke-linecap="round"/>
 </symbol>'''
 
 SYM['l-hand'] = '''<symbol id="l-hand" viewBox="0 0 100 100">

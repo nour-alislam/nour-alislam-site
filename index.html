@@ -2125,7 +2125,12 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
       b.addEventListener('click',function(){
         grid.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on');});
         b.classList.add('on');
-        stage.innerHTML='<span class="big-l">'+L[0]+'</span><span class="word"><em>'+L[2].charAt(0)+'</em>'+L[2].slice(1)+'</span><span class="hintw">'+L[1]+' · '+L[2]+'</span>';
+        stage.innerHTML='<span class="big-l">'+L[0]+'</span>'
+          + '<span class="lpic" role="button" tabindex="0" aria-label="صورة '+L[2]+'"><svg viewBox="0 0 100 100"><use href="'+LPIC[li]+'"/></svg></span>'
+          + '<span class="word"><em>'+L[2].charAt(0)+'</em>'+L[2].slice(1)+'</span>'
+          + '<span class="hintw">'+L[1]+' · '+L[2]+'</span>';
+        var pic=stage.querySelector('.lpic');
+        if(pic){ pic.addEventListener('click',function(){ voice('l'+(li+1)); sparkle(pic); }); }
         tone('ok'); voice('l'+(li+1)); sparkle(stage); celebrate(stage); addStar(1);
       });
       grid.appendChild(b);

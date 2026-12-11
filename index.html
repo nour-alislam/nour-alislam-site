@@ -4135,17 +4135,17 @@ document.getElementById('visitForm').addEventListener('submit', function (e) {
   var AR='٠١٢٣٤٥٦٧٨٩';
   function ar(n){ return String(n).replace(/[0-9]/g,function(d){ return AR[+d]; }); }
   function show(n){ if(typeof n!=='number'||!isFinite(n)) return; num.textContent=ar(n); el.hidden=false; }
-  try{ var cached=localStorage.getItem('nour-visits-cache'); if(cached) show(parseInt(cached,10)); }catch(e){}
+  try{ var cached=localStorage.getItem('nour-visits-cache2'); if(cached) show(parseInt(cached,10)); }catch(e){}
   var d=new Date(), dk=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), counted='';
   try{ counted=localStorage.getItem('nour-visits-day')||''; }catch(e){}
   var action=(counted===dk)?'get':'hit';
-  fetch('https://abacus.jasoncameron.dev/'+action+'/nouralislam/visits',{cache:'no-store'})
+  fetch('https://abacus.jasoncameron.dev/'+action+'/nouralislam/visits2',{cache:'no-store'})
     .then(function(r){ return r.json(); })
     .then(function(j){
       var v=(j&&typeof j.value==='number')?j.value:(j&&typeof j.count==='number'?j.count:null);
       if(v===null) return;
       show(v);
-      try{ localStorage.setItem('nour-visits-cache',String(v)); if(action==='hit'){ localStorage.setItem('nour-visits-day',dk); } }catch(e){}
+      try{ localStorage.setItem('nour-visits-cache2',String(v)); if(action==='hit'){ localStorage.setItem('nour-visits-day',dk); } }catch(e){}
     })
     .catch(function(){});
 })();
